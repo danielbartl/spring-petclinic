@@ -13,18 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/// What the pages of other components extend: `ClinicPage`.
+@NamedInterface("layout")
+package org.springframework.samples.petclinic.shell.boundary;
 
-package org.springframework.samples.petclinic.system;
-
-import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.context.annotation.Configuration;
-
-/**
- * Enables caching. The caches and their Caffeine settings, including statistics, are set
- * in {@code application.properties}.
- */
-@Configuration(proxyBeanMethods = false)
-@EnableCaching
-class CacheConfiguration {
-
-}
+import org.springframework.modulith.NamedInterface;

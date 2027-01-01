@@ -13,4 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.springframework.samples.petclinic.vet;
+/// # Shell
+/// > The layout every page shares: the navigation and the choice of language.
+@ApplicationModule(displayName = "Shell", allowedDependencies = {})
+package org.springframework.samples.petclinic.shell;
+
+import org.springframework.modulith.ApplicationModule;

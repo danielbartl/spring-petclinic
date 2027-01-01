@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div class="clinic-content">
+    <wicket:child/>
+  </div>
+  <wicket:fragment wicket:id="choices">
+    <nav class="clinic-languages" wicket:message="aria-label:language">
+      <wicket:container wicket:id="languages"><a wicket:id="language"><span wicket:id="label"></span></a></wicket:container>
+    </nav>
+    <div wicket:id="mode"></div>
+  </wicket:fragment>
+</wicket:extend>
+</body>
+</html>
