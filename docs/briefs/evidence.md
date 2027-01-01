@@ -85,3 +85,25 @@ code: R1.3 (order), R1.8 and R2.3 (at once), R3.2 (a switch on the page). All ot
 | Which order? | no sort in `owner/OwnerController.java:145` | code, run: George Franklin was first, and gone from the first page after a change on PostgreSQL; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
 | Doesn't exist, or belongs to another owner | `owner/OwnerController.java:68`, `:183`, `owner/VisitController.java:72` | code, run: error page; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
 | What does cancelling do, and until when? | follows from the decision that visits can be cancelled; the old application has nothing like it | **decided: Daniel Bartl, 2027-01-01; new** |
+
+Requirements of `owners` that change today's behaviour or are new, so that their tests have to be red against
+the old code. All others have to be green.
+
+| Requirement | Today |
+|---|---|
+| R1.1 (upper or lower case) | red on PostgreSQL only; H2 and MySQL ignore case already |
+| R1.6 (order) | whatever order the database returns |
+| R2.4, R8.1 to R8.5 (cancelling) | doesn't exist |
+| R2.5 (no date: last) | first on H2 and MySQL, last on PostgreSQL |
+| R3.2, R4.2, R5.4, R6.2, R7.4 (spaces) | recorded as entered |
+| R3.8, R3.9 (warning) | recorded without one |
+| R5.3 (no type beforehand) | "bird" is chosen |
+| R6.3 (no type when changing) | error page; the rest of R6.3 is green |
+| R7.6 (today, no date) | today is refused, no date is recorded; the rest of R7.6 is green |
+| R9.1 to R9.3 (not found) | error page; nothing is recorded |
+| R9.4, R9.6 (both are kept) | R9.4: one is sometimes lost; R9.6: only read in the code, not tried |
+| R9.5 (same name at once) | both are sometimes confirmed, or the error page on MySQL |
+| R10.2, R10.3 (language) | only through the address, and messages after saving always in English |
+
+Not in the brief, added with the spec: R2.5, R8.5, R9.6, D6, a visit of another pet in R9.3, and that upper and
+lower case don't matter in R3.8.

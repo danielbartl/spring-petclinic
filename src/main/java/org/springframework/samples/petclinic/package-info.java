@@ -27,7 +27,7 @@
 ///
 /// ## System invariants
 /// - I1 — The system shall show every text a user reads in English or German,
-///   as the user chooses: `vets` R3
+///   as the user chooses: `vets` R3, `owners` R10
 ///
 /// ## Decisions
 /// - D1 — two components, `vets` and `owners`, with visits inside `owners`
