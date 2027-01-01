@@ -48,6 +48,9 @@ Where the statements of the recovered briefs come from. Delete it when the last 
 | Which order? | no `order by` in `vet/VetRepository.java`, no sort in `findPaginated` | code; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
 | Does any program read the list? | no template links to `/vets` | code; **decided: Daniel Bartl, 2027-01-01** |
 
+Requirements of `vets` that change today's behaviour, so that their tests have to be red against the old
+code: R1.3 (order), R1.8 and R2.3 (at once), R3.2 (a switch on the page). All others have to be green.
+
 ## owners
 
 | Statement | Seen in | How |

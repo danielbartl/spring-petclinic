@@ -22,6 +22,10 @@
 ///   business components one capability at a time: `vets`, then `owners`.
 ///   Until then `ArchitectureTests` leaves it out.
 ///
+/// ## System invariants
+/// - I1 — The system shall show every text a user reads in English or German,
+///   as the user chooses: `vets` R3
+///
 /// ## Decisions
 /// - D1 — two components, `vets` and `owners`, with visits inside `owners`
 ///   (not a component of their own, because a visit has no veterinarian and
