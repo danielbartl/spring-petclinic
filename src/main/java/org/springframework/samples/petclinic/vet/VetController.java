@@ -15,6 +15,8 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import org.springframework.samples.petclinic.vets.entity.Vet;
+import org.springframework.samples.petclinic.vets.entity.VetRepository;
 import java.util.List;
 
 import org.springframework.data.domain.Page;

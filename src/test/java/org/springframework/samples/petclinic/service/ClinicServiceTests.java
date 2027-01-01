@@ -37,8 +37,8 @@ import org.springframework.samples.petclinic.owner.Pet;
 import org.springframework.samples.petclinic.owner.PetType;
 import org.springframework.samples.petclinic.owner.PetTypeRepository;
 import org.springframework.samples.petclinic.owner.Visit;
-import org.springframework.samples.petclinic.vet.Vet;
-import org.springframework.samples.petclinic.vet.VetRepository;
+import org.springframework.samples.petclinic.vets.entity.Vet;
+import org.springframework.samples.petclinic.vets.entity.VetRepository;
 import org.springframework.transaction.annotation.Transactional;
 
 /**

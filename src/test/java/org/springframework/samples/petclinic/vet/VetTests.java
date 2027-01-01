@@ -15,6 +15,7 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.SerializationUtils;
 

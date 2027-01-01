@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.springframework.samples.petclinic.vet;
+package org.springframework.samples.petclinic.vets.entity;
 
 import java.util.Comparator;
 import java.util.HashSet;
@@ -69,6 +69,18 @@ public class Vet extends Person {
 
 	public void addSpecialty(Specialty specialty) {
 		getSpecialtiesInternal().add(specialty);
+	}
+
+	public String firstName() {
+		return getFirstName();
+	}
+
+	public String lastName() {
+		return getLastName();
+	}
+
+	public List<Specialty> specialties() {
+		return getSpecialties();
 	}
 
 }

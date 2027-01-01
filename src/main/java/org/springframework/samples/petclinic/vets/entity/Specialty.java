@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.springframework.samples.petclinic.vet;
+package org.springframework.samples.petclinic.vets.entity;
 
 import org.springframework.samples.petclinic.model.NamedEntity;
 
@@ -28,5 +28,9 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "specialties")
 public class Specialty extends NamedEntity {
+
+	public String name() {
+		return getName();
+	}
 
 }

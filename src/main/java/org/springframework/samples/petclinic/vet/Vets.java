@@ -15,6 +15,7 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import org.springframework.samples.petclinic.vets.entity.Vet;
 import java.util.ArrayList;
 import java.util.List;
 

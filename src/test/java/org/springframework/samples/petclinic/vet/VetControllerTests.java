@@ -16,6 +16,9 @@
 
 package org.springframework.samples.petclinic.vet;
 
+import org.springframework.samples.petclinic.vets.entity.Specialty;
+import org.springframework.samples.petclinic.vets.entity.Vet;
+import org.springframework.samples.petclinic.vets.entity.VetRepository;
 import org.assertj.core.util.Lists;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

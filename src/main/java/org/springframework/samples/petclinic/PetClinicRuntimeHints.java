@@ -25,7 +25,7 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
 import org.springframework.aot.hint.TypeReference;
 import org.springframework.samples.petclinic.model.BaseEntity;
 import org.springframework.samples.petclinic.model.Person;
-import org.springframework.samples.petclinic.vet.Vet;
+import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.thymeleaf.expression.Numbers;
 import org.thymeleaf.expression.Strings;
 import org.thymeleaf.expression.Temporals;
