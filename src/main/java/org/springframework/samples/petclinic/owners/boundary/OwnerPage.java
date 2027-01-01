@@ -43,7 +43,6 @@ import dev.jbaby.shadwick.components.SwButton;
 import dev.jbaby.shadwick.components.SwCard;
 import dev.jbaby.shadwick.components.SwConfirmDialog;
 import dev.jbaby.shadwick.components.SwDescriptionList;
-import dev.jbaby.shadwick.components.SwFeedbackPanel;
 
 /// Everything known about one owner.
 public class OwnerPage extends ClinicPage {
@@ -79,7 +78,7 @@ public class OwnerPage extends ClinicPage {
 				setVisible(owner.getObject().pets().isEmpty());
 			}
 		});
-		add(new Label("name", owner.map(Owner::name)), new SwFeedbackPanel("feedback"),
+		add(new Label("name", owner.map(Owner::name)),
 				new SwDescriptionList("details").addItem(text("address"), owner.map(shown -> shown.details().address()))
 					.addItem(text("city"), owner.map(shown -> shown.details().city()))
 					.addItem(text("telephone"), owner.map(shown -> shown.details().telephone())),

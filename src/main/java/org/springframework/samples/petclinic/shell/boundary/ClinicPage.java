@@ -42,6 +42,7 @@ import dev.jbaby.shadwick.behaviors.ButtonBehavior.Size;
 import dev.jbaby.shadwick.behaviors.ButtonBehavior.Variant;
 import dev.jbaby.shadwick.components.MenuItem;
 import dev.jbaby.shadwick.components.SwAppLayout;
+import dev.jbaby.shadwick.components.SwFeedbackPanel;
 import dev.jbaby.shadwick.components.SwModeToggle;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -65,6 +66,17 @@ public abstract class ClinicPage extends SwAppLayout {
 			getSession().bind(); // or the choice is forgotten with the request
 			getSession().setLocale(language.locale());
 		});
+	}
+
+	@Override
+	protected void onInitialize() {
+		super.onInitialize();
+		add(new SwFeedbackPanel("feedback"));
+	}
+
+	/// Says that the user's last click was lost, as the system had forgotten the page.
+	void openedAgain() {
+		getSession().warn(getString("openedAgain"));
 	}
 
 	@Override
