@@ -14,7 +14,8 @@
  * limitations under the License.
  */
 /// # Shell
-/// > The layout every page shares: the navigation and the choice of language.
+/// > The layout every page shares: the navigation and the choice of language. And
+/// > the page that says what went wrong.
 @ApplicationModule(displayName = "Shell", allowedDependencies = {})
 package org.springframework.samples.petclinic.shell;
 

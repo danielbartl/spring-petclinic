@@ -22,13 +22,15 @@
 ///   them again; uses the layout of `shell`
 /// - `vets`: show every veterinarian with their specialties; uses the layout of
 ///   `shell`
-/// - `shell`: the layout every page shares, with the choice of language
-/// - The rest of the old application in `system`, its welcome and error pages,
-///   goes next. Until then `ArchitectureTests` leaves it out.
+/// - `shell`: the layout every page shares, with the choice of language, and the
+///   page that says what went wrong
+/// - `StartPage`, in no component: welcomes the user and leads to the others
 ///
 /// ## System invariants
 /// - I1 — The system shall show every text a user reads in English or German,
 ///   as the user chooses: `vets` R3, `owners` R10
+/// - I2 — If an address leads nowhere or something fails, then the system shall
+///   say so on a page like every other, without showing how it runs
 ///
 /// ## Decisions
 /// - D1 — two components, `vets` and `owners`, with visits inside `owners`
@@ -36,7 +38,8 @@
 ///   no calendar yet)
 /// - D2 — anybody who reaches the system may use it (not signing in, because
 ///   this is a sample without real data), but the technical pages that show
-///   how it runs are closed
+///   how it runs are closed, all but `/actuator/health`, which only says
+///   whether it runs
 /// - D3 — English and German, with a switch on every page (not the ten
 ///   languages of the old application, which only its address could switch)
 ///
