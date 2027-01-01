@@ -1,5 +1,3 @@
-> Recovered from the code, not confirmed: remove this line once someone who knows the business has read the brief.
-
 ## Capability
 - name: `vets`
 - kind: new

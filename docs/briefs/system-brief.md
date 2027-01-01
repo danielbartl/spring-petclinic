@@ -1,5 +1,3 @@
-> Recovered from the code, not confirmed: remove this line once someone who knows the business has read the brief.
-
 ## System
 - name: `petclinic`
 - mission: keep a veterinary clinic's records of its pet owners, their pets and visits, and show who its veterinarians are
