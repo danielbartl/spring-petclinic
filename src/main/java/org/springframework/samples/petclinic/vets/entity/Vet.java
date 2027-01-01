@@ -19,68 +19,62 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
-import org.springframework.samples.petclinic.model.NamedEntity;
-import org.springframework.samples.petclinic.model.Person;
+import org.hibernate.annotations.BatchSize;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
-import jakarta.xml.bind.annotation.XmlElement;
 
-/**
- * Simple JavaBean domain object representing a veterinarian.
- *
- * @author Ken Krebs
- * @author Juergen Hoeller
- * @author Sam Brannen
- * @author Arjen Poutsma
- */
+/// A veterinarian of the clinic. The application only reads them.
+///
+/// @author Ken Krebs
+/// @author Juergen Hoeller
+/// @author Sam Brannen
+/// @author Arjen Poutsma
 @Entity
 @Table(name = "vets")
-public class Vet extends Person {
+public class Vet {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer id;
+
+	private String firstName;
+
+	private String lastName;
+
+	// the specialties of many veterinarians in one query, not one query for each
 	@ManyToMany(fetch = FetchType.EAGER)
+	@BatchSize(size = 100)
 	@JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"),
 			inverseJoinColumns = @JoinColumn(name = "specialty_id"))
-	private Set<Specialty> specialties;
+	private Set<Specialty> specialties = new HashSet<>();
 
-	protected Set<Specialty> getSpecialtiesInternal() {
-		if (this.specialties == null) {
-			this.specialties = new HashSet<>();
-		}
-		return this.specialties;
+	protected Vet() {
 	}
 
-	@XmlElement
-	public List<Specialty> getSpecialties() {
-		return getSpecialtiesInternal().stream()
-			.sorted(Comparator.comparing(NamedEntity::getName))
-			.collect(Collectors.toList());
-	}
-
-	public int getNrOfSpecialties() {
-		return getSpecialtiesInternal().size();
-	}
-
-	public void addSpecialty(Specialty specialty) {
-		getSpecialtiesInternal().add(specialty);
+	public Integer id() {
+		return id;
 	}
 
 	public String firstName() {
-		return getFirstName();
+		return firstName;
 	}
 
 	public String lastName() {
-		return getLastName();
+		return lastName;
 	}
 
+	/// In alphabetical order.
 	public List<Specialty> specialties() {
-		return getSpecialties();
+		return specialties.stream().sorted(Comparator.comparing(Specialty::name)).toList();
 	}
 
 }

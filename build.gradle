@@ -43,7 +43,6 @@ dependencyManagement {
 dependencies {
   implementation 'dev.jbaby:fullstack4j-spring-boot-starter'
   implementation 'dev.jbaby:shadwick'
-  implementation 'org.springframework.boot:spring-boot-starter-cache'
   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
   implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
   implementation 'org.springframework.boot:spring-boot-starter-webmvc'
@@ -53,7 +52,6 @@ dependencies {
   runtimeOnly 'org.webjars:webjars-locator-lite'
   runtimeOnly "org.webjars.npm:bootstrap:${webjarsBootstrapVersion}"
   runtimeOnly "org.webjars.npm:font-awesome:${webjarsFontawesomeVersion}"
-  runtimeOnly 'com.github.ben-manes.caffeine:caffeine'
   runtimeOnly 'com.h2database:h2'
   runtimeOnly 'com.mysql:mysql-connector-j'
   runtimeOnly 'org.postgresql:postgresql'

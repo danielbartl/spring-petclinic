@@ -15,22 +15,34 @@
  */
 package org.springframework.samples.petclinic.vets.entity;
 
-import org.springframework.samples.petclinic.model.NamedEntity;
-
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/**
- * Models a {@link Vet Vet's} specialty (for example, dentistry).
- *
- * @author Juergen Hoeller
- */
+/// What a veterinarian can specialise in, for example dentistry.
+///
+/// @author Juergen Hoeller
 @Entity
 @Table(name = "specialties")
-public class Specialty extends NamedEntity {
+public class Specialty {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer id;
+
+	private String name;
+
+	protected Specialty() {
+	}
+
+	public Integer id() {
+		return id;
+	}
 
 	public String name() {
-		return getName();
+		return name;
 	}
 
 }

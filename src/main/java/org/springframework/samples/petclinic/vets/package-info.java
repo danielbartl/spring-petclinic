@@ -72,7 +72,7 @@
 ///   restart, because the list and the export could then disagree)
 /// - D2 — the export keeps its address and its format (not dropped, because
 ///   nobody knows whether another program reads it)
-@ApplicationModule(displayName = "Vets", allowedDependencies = {})
+@ApplicationModule(displayName = "Vets", allowedDependencies = "shell :: layout")
 package org.springframework.samples.petclinic.vets;
 
 import org.springframework.modulith.ApplicationModule;

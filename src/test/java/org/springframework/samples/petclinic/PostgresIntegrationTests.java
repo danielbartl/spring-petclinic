@@ -41,7 +41,8 @@ import org.springframework.core.env.EnumerablePropertySource;
 import org.springframework.core.env.PropertySource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.samples.petclinic.vets.entity.VetRepository;
+import org.springframework.samples.petclinic.vets.boundary.Vets;
+import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.web.client.RestClient;
 import org.testcontainers.DockerClientFactory;
@@ -56,7 +57,7 @@ public class PostgresIntegrationTests {
 	int port;
 
 	@Autowired
-	private VetRepository vets;
+	private Vets vets;
 
 	@BeforeAll
 	static void available() {
@@ -74,9 +75,15 @@ public class PostgresIntegrationTests {
 	}
 
 	@Test
-	void findAll() throws Exception {
-		vets.findAll();
-		vets.findAll(); // served from cache
+	void givenTheClinicsVets_whenTheFirstPageIsListed_thenItHoldsFiveByName() {
+		// given the clinic's veterinarians
+
+		// when
+		var page = vets.page(1);
+
+		// then
+		assertThat(page.vets()).extracting(Vet::lastName)
+			.containsExactly("Carter", "Douglas", "Jenkins", "Leary", "Ortega");
 	}
 
 	@Test

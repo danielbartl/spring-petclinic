@@ -15,7 +15,7 @@ Where the statements of the recovered briefs come from. Delete it when the last 
 | Entry points | Goal | Capability |
 |---|---|---|
 | `GET /vets.html` | look up the veterinarians | `vets` |
-| `GET /vets` | give the veterinarians to another program | `vets` |
+| `GET /vets` | give the veterinarians to another program, as JSON or, when it asks for it, as XML | `vets` |
 | `GET /owners/find`, `GET /owners`, `GET /owners/{id}` | find an owner and see everything about them | `owners` |
 | `GET` and `POST /owners/new`, `/owners/{id}/edit` | keep the owners up to date | `owners` |
 | `GET` and `POST /owners/{id}/pets/new`, `/owners/{id}/pets/{id}/edit` | keep their pets up to date | `owners` |

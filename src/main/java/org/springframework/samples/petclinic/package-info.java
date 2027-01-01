@@ -18,9 +18,12 @@
 /// > visits, and show who its veterinarians are.
 ///
 /// ## Components
-/// - The old application in `model`, `owner`, `system` and `vet` moves into
-///   business components one capability at a time: `vets`, then `owners`.
-///   Until then `ArchitectureTests` leaves it out.
+/// - `vets`: show every veterinarian with their specialties; uses the layout of
+///   `shell`
+/// - `shell`: the layout every page shares, with the choice of language
+/// - The old application in `model`, `owner` and `system` moves into business
+///   components one capability at a time; `owners` is next. Until then
+///   `ArchitectureTests` leaves it out.
 ///
 /// ## System invariants
 /// - I1 — The system shall show every text a user reads in English or German,

@@ -25,7 +25,6 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
 import org.springframework.aot.hint.TypeReference;
 import org.springframework.samples.petclinic.model.BaseEntity;
 import org.springframework.samples.petclinic.model.Person;
-import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.thymeleaf.expression.Numbers;
 import org.thymeleaf.expression.Strings;
 import org.thymeleaf.expression.Temporals;
@@ -40,7 +39,6 @@ public class PetClinicRuntimeHints implements RuntimeHintsRegistrar {
 		hints.resources().registerPattern("mysql-default-conf");
 		hints.reflection().registerType(BaseEntity.class, typeHint -> typeHint.withJavaSerialization(true));
 		hints.reflection().registerType(Person.class, typeHint -> typeHint.withJavaSerialization(true));
-		hints.reflection().registerType(Vet.class, typeHint -> typeHint.withJavaSerialization(true));
 		hints.reflection()
 			.registerType(TypeReference.of(Temporals.class), typeHint -> typeHint.withMethod("format",
 					List.of(TypeReference.of(Temporal.class), TypeReference.of(String.class)), ExecutableMode.INVOKE));
