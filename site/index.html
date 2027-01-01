@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetClinic, from Spring MVC to Fullstack4j</title>
+<meta name="description" content="What changed when the Spring PetClinic moved from Spring MVC and Thymeleaf to Fullstack4j: the pages, the requirements and the code.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="site" aria-label="Site"><a class="brand" href="index.html">PetClinic</a><ul><li><a href="#screens">Screens</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#code">Code</a></li><li><a href="#way">The way there</a></li><li><a href="system/index.html">System document</a></li></ul></nav>
+<main>
+  <header class="intro">
+    <h1>The same clinic, on another stack</h1>
+    <p class="lead">This is the <a href="https://github.com/spring-projects/spring-petclinic">Spring PetClinic</a>, moved from Spring MVC and Thymeleaf to Fullstack4j: Spring Boot, Apache Wicket and Spring Modulith, with every requirement written down and proved by a test.</p>
+    <p class="ways"><a class="button" href="system/index.html">See the system document</a> <a class="button quiet" href="https://github.com/danielbartl/spring-petclinic/tree/fullstack4j-petclinic">Read the code</a></p>
+  </header>
+
+  <h2 id="screens">Before and now</h2>
+  <p>The same addresses with the same data, in the old and the new application. Select a picture to see it in full.</p>
+  <div class="pairs">
+    <section class="pair" aria-labelledby="p-owner">
+      <div class="pair-words"><h3 id="p-owner">An owner</h3><p>Everything known about an owner in one place. Each pet has a card of its own, and its visits are a table.</p></div>
+      <figure class="was"><a href="before/owner.png"><img src="before/owner.png" width="1280" height="800" loading="lazy" alt="The old page of an owner: one wide table, with the pets and their visits in columns"></a><figcaption>Before</figcaption></figure>
+      <figure class="now"><a href="system/screens/full/visitor-owners-6-an-owner-with-two-pets.png"><img src="system/screens/full/visitor-owners-6-an-owner-with-two-pets.png" width="1280" height="800" loading="lazy" alt="The new page of an owner: details, then a card for each pet with its visits"></a><figcaption>Now</figcaption></figure>
+    </section>
+    <section class="pair" aria-labelledby="p-book-visit">
+      <div class="pair-words"><h3 id="p-book-visit">Booking a visit</h3><p>A missing description. Now the field itself is marked, and the message says which one it is.</p></div>
+      <figure class="was"><a href="before/book-visit.png"><img src="before/book-visit.png" width="1280" height="800" loading="lazy" alt="The old form for a visit with the message “must not be blank”"></a><figcaption>Before</figcaption></figure>
+      <figure class="now"><a href="system/screens/full/visitor-owners-6-pets-8-visits-new-the-description-is-missing.png"><img src="system/screens/full/visitor-owners-6-pets-8-visits-new-the-description-is-missing.png" width="1280" height="800" loading="lazy" alt="The new form for a visit, with the description marked red and a message below it"></a><figcaption>Now</figcaption></figure>
+    </section>
+    <section class="pair" aria-labelledby="p-owners">
+      <div class="pair-words"><h3 id="p-owners">The owners</h3><p>Now sorted by name. The search stays on the page, so that the next one needs no step back.</p></div>
+      <figure class="was"><a href="before/owners.png"><img src="before/owners.png" width="1280" height="800" loading="lazy" alt="The old list of owners, in no particular order"></a><figcaption>Before</figcaption></figure>
+      <figure class="now"><a href="system/screens/full/visitor-owners.png"><img src="system/screens/full/visitor-owners.png" width="1280" height="800" loading="lazy" alt="The new list of owners, by last name, below the search"></a><figcaption>Now</figcaption></figure>
+    </section>
+    <section class="pair" aria-labelledby="p-start">
+      <div class="pair-words"><h3 id="p-start">The start page</h3><p>It used to welcome. Now it also says what the system is for and leads there.</p></div>
+      <figure class="was"><a href="before/start.png"><img src="before/start.png" width="1280" height="800" loading="lazy" alt="The old start page: a picture of a puppy and a kitten"></a><figcaption>Before</figcaption></figure>
+      <figure class="now"><a href="system/screens/full/visitor-home.png"><img src="system/screens/full/visitor-home.png" width="1280" height="800" loading="lazy" alt="The new start page with links to find owners, add an owner and see the veterinarians"></a><figcaption>Now</figcaption></figure>
+    </section>
+    <section class="pair" aria-labelledby="p-not-found">
+      <div class="pair-words"><h3 id="p-not-found">An address that leads nowhere</h3><p>It says what may be wrong, in the language the user has chosen.</p></div>
+      <figure class="was"><a href="before/not-found.png"><img src="before/not-found.png" width="1280" height="800" loading="lazy" alt="The old error page: “Something happened…”"></a><figcaption>Before</figcaption></figure>
+      <figure class="now"><a href="system/screens/full/visitor-home-an-address-that-leads-nowhere.png"><img src="system/screens/full/visitor-home-an-address-that-leads-nowhere.png" width="1280" height="800" loading="lazy" alt="The new error page: “Page not found”, with a hint"></a><figcaption>Now</figcaption></figure>
+    </section>
+  </div>
+
+  <h2 id="requirements">What changed for the people who use it</h2>
+  <p>Reading the old code raised questions nobody had written an answer to. May a visit be booked for today? What if the same owner comes twice? Each answer became a requirement, and each number leads to it.</p>
+  <ul class="changes">
+    <li><h3>Visits can be cancelled.</h3><p>There was no way to correct a visit. A cancelled one stays in the list, so that everybody sees what was planned.</p><p class="reqs"><a class="req" href="system/owners.html#R8.1">owners R8.1</a> <a class="req" href="system/owners.html#R8.2">owners R8.2</a></p></li>
+    <li><h3>A visit can be booked for today.</h3><p>The first possible day was tomorrow, but a pet may have to come today.</p><p class="reqs"><a class="req" href="system/owners.html#R7.8">owners R7.8</a></p></li>
+    <li><h3>A visit needs a date.</h3><p>Without one it was recorded, and shown first or last, depending on the database.</p><p class="reqs"><a class="req" href="system/owners.html#R7.6">owners R7.6</a></p></li>
+    <li><h3>The type of a pet has to be chosen.</h3><p>“Bird” was chosen beforehand, so a wrong type was recorded unnoticed.</p><p class="reqs"><a class="req" href="system/owners.html#R5.3">owners R5.3</a></p></li>
+    <li><h3>Nothing is lost when two people save at once.</h3><p>When two people added pets or visits to one owner at the same moment, one of them could vanish from the pages, although both were told it was saved.</p><p class="reqs"><a class="req" href="system/owners.html#R9.4">owners R9.4</a></p></li>
+    <li><h3>An owner who exists already causes a warning.</h3><p>The same owner was recorded twice without a word. It is still possible, on purpose: two people can share a name.</p><p class="reqs"><a class="req" href="system/owners.html#R3.8">owners R3.8</a></p></li>
+    <li><h3>A search finds the same owners on every database.</h3><p>On PostgreSQL, “davis” found nobody and “Davis” found two.</p><p class="reqs"><a class="req" href="system/owners.html#R1.1">owners R1.1</a></p></li>
+    <li><h3>Lists are sorted by name.</h3><p>The order was whatever the database returned, and could change after an edit.</p><p class="reqs"><a class="req" href="system/owners.html#R1.6">owners R1.6</a> <a class="req" href="system/vets.html#R1.3">vets R1.3</a></p></li>
+    <li><h3>Spaces around a name don’t count.</h3><p>“Rex” and “Rex ” could both belong to one owner.</p><p class="reqs"><a class="req" href="system/owners.html#R5.4">owners R5.4</a></p></li>
+    <li><h3>A new veterinarian appears at once.</h3><p>The list was kept in memory until the next restart.</p><p class="reqs"><a class="req" href="system/vets.html#R1.8">vets R1.8</a></p></li>
+    <li><h3>English and German, with a switch on every page.</h3><p>There were ten languages, but only the address could switch them, and messages after saving were always in English.</p><p class="reqs"><a class="req" href="system/owners.html#R10.2">owners R10.2</a> <a class="req" href="system/vets.html#R3.2">vets R3.2</a></p></li>
+    <li><h3>Errors say what to do next.</h3><p>An owner who didn’t exist led to “Something happened…”. Now the page says that the owner wasn’t found.</p><p class="reqs"><a class="req" href="system/owners.html#R9.1">owners R9.1</a></p></li>
+  </ul>
+  <p>What stayed the same: the addresses of the pages, what an owner, a pet and a visit consist of, how long each text may be, five entries to a page, and the list of veterinarians for other programs at <code>/vets</code>.</p>
+
+  <h2 id="code">What changed in the code</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="What changed in the code"><table>
+    <thead><tr><th scope="col"><span class="hidden">What</span></th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pages</th><td data-when="Before">Spring MVC controllers and Thymeleaf templates</td><td data-when="Now"><a href="https://wicket.apache.org/">Apache Wicket</a> pages with <a href="https://shadwick.dev/">Shadwick</a> components</td></tr>
+      <tr><th scope="row">Structure</th><td data-when="Before">Packages <code>owner</code>, <code>vet</code>, <code>model</code>, <code>system</code>, free to use each other</td><td data-when="Now">Components <code>owners</code>, <code>vets</code> and <code>shell</code>, checked by Spring Modulith in every build</td></tr>
+      <tr><th scope="row">Requirements</th><td data-when="Before">None written down</td><td data-when="Now">77, next to the code they describe, each proved by a test with its number</td></tr>
+      <tr><th scope="row">Look</th><td data-when="Before">Bootstrap, Font Awesome and 9,900 lines of styles</td><td data-when="Now">Shadwick and about 90 lines of styles, in light and dark</td></tr>
+      <tr><th scope="row">Database</th><td data-when="Before">H2, MySQL, PostgreSQL; the scripts ran at every start</td><td data-when="Now">The same three; Flyway owns the schema and takes over an old database</td></tr>
+      <tr><th scope="row">Cache</th><td data-when="Before">Caffeine, for the veterinarians</td><td data-when="Now">None</td></tr>
+      <tr><th scope="row">Technical pages</th><td data-when="Before">H2 console and all of Actuator open to everybody</td><td data-when="Now">Only <code>/actuator/health</code></td></tr>
+      <tr><th scope="row">Java</th><td data-when="Before">17</td><td data-when="Now">25</td></tr>
+      <tr><th scope="row">Java code</th><td data-when="Before">About 700 lines</td><td data-when="Now">About 1,300 lines: the pages are Java now, and the system does more</td></tr>
+      <tr><th scope="row">Test methods</th><td data-when="Before">86</td><td data-when="Now">163, at the end of the migration</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="way">The way there</h2>
+  <p>The old application kept running until its replacement was there. Each step links to its main commits.</p>
+  <ol class="steps">
+    <li><h3>Recover</h3><p>The code was read and the application tried out, to write down what it does: a brief for the whole system and one for each capability. What the code couldn’t answer became a question.</p><p class="reqs"><a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/cfba51d">the recovered briefs</a> <a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/5d86739">the answers</a></p></li>
+    <li><h3>Prepare</h3><p>Java 25, Wicket and Modulith came in next to the old code. Nothing changed for a user.</p><p class="reqs"><a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/a9235f0">Java 25</a> <a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/35f415d">the new stack</a></p></li>
+    <li><h3>Veterinarians first</h3><p>They only show data, and nothing depends on them. So they brought in the new pages at the lowest risk: first the specification, then the tests, then the code.</p><p class="reqs"><a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/19114d0">the specification</a> <a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/814ba48">the component</a></p></li>
+    <li><h3>Owners, pets and visits</h3><p>The same three steps. The new component grew next to the old one, until the pages moved over in one commit.</p><p class="reqs"><a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/24d7d0a">the specification</a> <a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/b6c1eb0">the component</a> <a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/a571af0">the pages</a></p></li>
+    <li><h3>The end of the old code</h3><p>The start and error pages were replaced. Thymeleaf, Bootstrap, the old texts and styles left.</p><p class="reqs"><a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/ad6127a">the specification</a> <a class="req" href="https://github.com/danielbartl/spring-petclinic/commit/6a5aa89">the last of the old code</a></p></li>
+  </ol>
+
+  <h2 id="limits">What is not perfect yet</h2>
+  <ul class="plain">
+    <li>Two clicks on a save button about 20 milliseconds apart can still record twice. Shadwick 0.4.1, which is not released yet, closes that gap.</li>
+    <li>When a session ends, the page says that the last step was not recorded, but what was entered is gone, and the page is in English again.</li>
+    <li>Nobody signs in. That is fine for a sample without real data, and for nothing else.</li>
+  </ul>
+
+  <h2 id="system">The system as it is</h2>
+  <p>The system document is written by the build, from the briefs, the requirements, the test results and a tour through the running application. Where it says “proved”, a test with that requirement’s number has passed.</p>
+  <ul class="parts">
+    <li><a href="system/index.html">Overview</a><p>The mission, the capabilities and the words the clinic uses.</p></li>
+    <li><a href="system/owners.html">Owners</a><p>64 requirements about owners, pets and visits, with the brief behind them.</p></li>
+    <li><a href="system/vets.html">Vets</a><p>13 requirements about the veterinarians and the list for other programs.</p></li>
+    <li><a href="system/architecture.html">Architecture</a><p>The components, the decisions and the rules the build checks.</p></li>
+    <li><a href="system/gaps.html">Gaps</a><p>What is planned, unproved or still open.</p></li>
+  </ul>
+</main>
+<footer>A fork of the Spring PetClinic, which belongs to its authors. This version is not connected with the Spring team. <a href="https://github.com/danielbartl/spring-petclinic/tree/fullstack4j-petclinic">Source code</a>, Apache License 2.0.</footer>
+</body>
+</html>

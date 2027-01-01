@@ -1,0 +1,53 @@
+# Publishes the story of the migration and the system document to GitHub Pages.
+# Needs Settings > Pages > Build and deployment > Source: GitHub Actions, and this branch allowed
+# under Settings > Environments > github-pages, unless it is the default branch.
+
+name: Website
+
+on:
+  push:
+    branches: [ fullstack4j-petclinic ]
+  pull_request:
+    branches: [ fullstack4j-petclinic ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+      - name: Install the browser that takes the screenshots
+        run: ./mvnw -B -q exec:java -Dexec.classpathScope=test -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
+      - name: Test, and write the system document
+        run: ./mvnw -B verify -Dfullstack4j.docs
+      - name: Put the website together and check its links
+        run: python3 site/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/fullstack4j-petclinic'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
