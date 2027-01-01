@@ -29,6 +29,7 @@ import org.springframework.samples.petclinic.owners.entity.Pet;
 import org.springframework.samples.petclinic.owners.entity.PetDetails;
 import org.springframework.web.util.HtmlUtils;
 
+import dev.jbaby.shadwick.behaviors.IgnoreRepeatedClicksBehavior;
 import dev.jbaby.shadwick.components.SwButton;
 import dev.jbaby.shadwick.components.SwSubmitButton;
 import dev.jbaby.wicket.springboot.test.WicketTest;
@@ -439,8 +440,9 @@ class OwnersPagesTests {
 		// when
 		tester.executeUrl("owners/" + id + "/pets/" + addPet(id, "Rex") + "/visits/new");
 
-		// then "a" stands for a channel that drops requests while one is active
-		assertThat(tester.getLastResponseAsString()).contains("\"ch\":\"save|a\"");
+		// then
+		var button = WicketTestkit.of(tester).one(locate(SwSubmitButton.class).withId("save"));
+		assertThat(button.getBehaviors(IgnoreRepeatedClicksBehavior.class)).isNotEmpty();
 	}
 
 	@Test
