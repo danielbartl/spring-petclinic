@@ -26,7 +26,7 @@ Where the statements of the recovered briefs come from. Delete it when the last 
 
 | Statement | Seen in | How |
 |---|---|---|
-| Mission | no document states it; page title `messages.properties`: "PetClinic :: a Spring Framework demonstration" | code |
+| Mission | no document states it; page title `messages.properties`: "PetClinic :: a Spring Framework demonstration" | code; **decided: Daniel Bartl, 2027-01-01** |
 | Two capabilities | a visit is reached only through its pet (`owner/Pet.java:59`), a pet only through its owner (`owner/Owner.java:70`); nothing links a visit to a veterinarian (`h2/schema.sql:58`) | code; **decided: Daniel Bartl, 2027-01-01** |
 | Who may use it? | no security dependency or configuration; `application.properties` opens all technical pages: `/actuator/env` and `/actuator/beans` → 200 without signing in | code, run; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
 | Which languages? | ten message files; switched with `?lang=` only (`system/WebConfiguration.java:61`); messages after saving in English in the code (`owner/OwnerController.java:85`) | code; German page: run; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
@@ -81,4 +81,4 @@ Where the statements of the recovered briefs come from. Delete it when the last 
 | Do spaces around a name count? | nothing removes them | run: "Rex" and "Rex " for one owner; owner "  Lead "; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
 | Which order? | no sort in `owner/OwnerController.java:145` | code, run: George Franklin was first, and gone from the first page after a change on PostgreSQL; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
 | Doesn't exist, or belongs to another owner | `owner/OwnerController.java:68`, `:183`, `owner/VisitController.java:72` | code, run: error page; **decided: Daniel Bartl, 2027-01-01; changes today's behaviour** |
-| What does cancelling do, and until when? | follows from the decision that visits can be cancelled; the old application has nothing like it | open |
+| What does cancelling do, and until when? | follows from the decision that visits can be cancelled; the old application has nothing like it | **decided: Daniel Bartl, 2027-01-01; new** |

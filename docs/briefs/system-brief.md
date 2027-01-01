@@ -37,4 +37,4 @@
 - record: English and German, with a visible switch _(rejected: the ten languages of today, which a user can only reach through the address)_
 
 ## Open issues
-- Is the mission above right? No document states one: it is put together from what the pages do, and the application calls itself "a Spring Framework demonstration".
+- none

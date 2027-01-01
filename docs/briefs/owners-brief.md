@@ -13,7 +13,7 @@
 1. `find-owners` — the user asks for owners by the beginning of their last name, in upper or lower case, or for all of them.
 2. The system returns the matching owners, each with name, address, city, telephone and the names of their pets; five to a page, with links to the other pages that keep the search; by last name, then first name.
 3. `show-owner` — the user opens an owner.
-4. The system returns the owner's name, address, city and telephone, and their pets by name, each with birth date, type and its visits by date.
+4. The system returns the owner's name, address, city and telephone, and their pets by name, each with birth date, type and its visits by date, with cancelled ones marked as cancelled.
 5. `register-owner` — the user registers a new owner with their details.
 6. The system records the owner and shows them.
 7. `change-owner` — the user changes an owner's details.
@@ -25,7 +25,7 @@
 13. `book-visit` — the user books a visit for a pet; the form shows the pet and its visits so far, and suggests tomorrow.
 14. The system records the visit and shows the pet's owner.
 15. `cancel-visit` — the user cancels a visit of a pet.
-16. The system cancels the visit and shows the pet's owner.
+16. The system keeps the visit, marked as cancelled, and shows the pet's owner.
 
 ## Inputs
 - last name to search for: free text; optional; spaces around it are ignored; never invalid
@@ -45,11 +45,12 @@
 - 9b. another owner has a pet of that name -> record it
 - 11a. the owner already has another pet of that name, in upper or lower case -> refuse the change and say the name is in use
 - 13a. the pet already has the same visit on that day -> record it again
+- 15a. the day of the visit is past, or the visit is already cancelled -> refuse it and say why
 - *a. the owner or the pet doesn't exist, or the pet belongs to another owner -> say that it was not found; nothing is recorded
 - *b. two users add something to the same owner at the same moment -> keep both; of two pets with the same name, refuse the second as in 9a
 
 ## Lifecycle
-- none
+- a visit is booked, and may be cancelled up to and including its day; a cancelled visit stays cancelled and stays in the list
 
 ## Entities
 - Owner, Pet, Visit, PetType
@@ -64,7 +65,7 @@
 - record: the same owner and the same visit may be recorded twice, with a warning for the owner _(rejected: refusing them; no warning, as today)_
 - record: spaces around what the user enters don't count _(rejected: keeping them, as today)_
 - record: owners by last name, then first name _(rejected: whatever order the database returns, as today)_
-- record: visits can be cancelled _(rejected: no way to correct a visit, as today)_
+- record: visits can be cancelled, up to and including their day, and stay in the list, marked as cancelled _(rejected: no way to correct a visit, as today; removing a cancelled visit)_
 
 ## Open issues
-- What does cancelling a visit do, and until when is it possible? Nothing can be cancelled today, so the old application gives no answer. Suggested: until the day of the visit, and the visit stays in the list, marked as cancelled.
+- none
