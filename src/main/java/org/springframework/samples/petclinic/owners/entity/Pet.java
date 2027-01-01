@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.springframework.samples.petclinic.owners.entity.NotFoundException.What;
@@ -67,7 +66,6 @@ public class Pet {
 
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@Fetch(FetchMode.SELECT)
-	@BatchSize(size = 100)
 	@JoinColumn(name = "pet_id")
 	private List<Visit> visits = new ArrayList<>();
 

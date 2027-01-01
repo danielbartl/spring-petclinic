@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:panel>
+  <div class="sw-table-container">
+    <table wicket:id="table">
+      <thead>
+        <tr>
+          <th scope="col"><wicket:message key="date"/></th>
+          <th scope="col"><wicket:message key="description"/></th>
+          <th scope="col" wicket:message="aria-label:state"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr wicket:id="visits">
+          <td wicket:id="date"></td>
+          <td wicket:id="description"></td>
+          <td class="clinic-end"><span wicket:id="cancelled"></span><button wicket:id="action"></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p wicket:id="none" class="clinic-note"><wicket:message key="none"/></p>
+</wicket:panel>
+</body>
+</html>

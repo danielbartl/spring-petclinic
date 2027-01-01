@@ -214,7 +214,7 @@
 ///   sees what was planned)
 /// - D6 — when two users change the same details at the same moment, the last
 ///   change counts (not a refusal, because it is rare and plain to see)
-@ApplicationModule(displayName = "Owners", allowedDependencies = {})
+@ApplicationModule(displayName = "Owners", allowedDependencies = "shell :: layout")
 package org.springframework.samples.petclinic.owners;
 
 import org.springframework.modulith.ApplicationModule;

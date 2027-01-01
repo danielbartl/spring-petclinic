@@ -18,12 +18,13 @@
 /// > visits, and show who its veterinarians are.
 ///
 /// ## Components
+/// - `owners`: keep the records of owners, their pets and the visits, and find
+///   them again; uses the layout of `shell`
 /// - `vets`: show every veterinarian with their specialties; uses the layout of
 ///   `shell`
 /// - `shell`: the layout every page shares, with the choice of language
-/// - The old application in `model`, `owner` and `system` moves into business
-///   components one capability at a time; `owners` is next. Until then
-///   `ArchitectureTests` leaves it out.
+/// - The rest of the old application in `system`, its welcome and error pages,
+///   goes next. Until then `ArchitectureTests` leaves it out.
 ///
 /// ## System invariants
 /// - I1 — The system shall show every text a user reads in English or German,

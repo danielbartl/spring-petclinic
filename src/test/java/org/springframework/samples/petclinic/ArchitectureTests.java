@@ -12,8 +12,7 @@ class ArchitectureTests {
 	/// The old application, until its code has moved into business components.
 	/// This list only gets shorter: no new package goes in, and one that is
 	/// empty goes out.
-	static final String[] NOT_MOVED_YET = { "org.springframework.samples.petclinic.model..",
-			"org.springframework.samples.petclinic.owner..", "org.springframework.samples.petclinic.system.." };
+	static final String[] NOT_MOVED_YET = { "org.springframework.samples.petclinic.system.." };
 
 	ApplicationModules modules = ApplicationModules.of(PetClinicApplication.class, resideInAnyPackage(NOT_MOVED_YET));
 

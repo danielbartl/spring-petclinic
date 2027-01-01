@@ -15,20 +15,16 @@
  */
 package org.springframework.samples.petclinic.vets.boundary;
 
-import java.math.BigInteger;
-
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.markup.html.navigation.paging.IPageable;
-import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.model.StringResourceModel;
-import org.apache.wicket.request.http.flow.AbortWithHttpErrorCodeException;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.springframework.samples.petclinic.shell.boundary.ClinicPage;
+import org.springframework.samples.petclinic.shell.boundary.PageNumbers;
 import org.springframework.samples.petclinic.vets.entity.Specialty;
 import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.springframework.samples.petclinic.vets.entity.VetPage;
@@ -37,18 +33,15 @@ import dev.jbaby.shadwick.behaviors.BadgeBehavior;
 import dev.jbaby.shadwick.components.SwBadge;
 import dev.jbaby.shadwick.components.SwPagingNavigator;
 import dev.jbaby.shadwick.components.SwTable;
-import jakarta.servlet.http.HttpServletResponse;
 
 public class VetsPage extends ClinicPage {
-
-	private static final String PAGE = "page";
 
 	@SpringBean
 	private Vets vets;
 
 	public VetsPage(PageParameters parameters) {
 		super(parameters);
-		var number = pageNumber(parameters);
+		var number = PageNumbers.askedFor(parameters);
 		var page = LoadableDetachableModel.of(() -> vets.page(number));
 		var table = new SwTable("table");
 		table.add(new ListView<>("vets", page.map(VetPage::vets)) {
@@ -66,51 +59,16 @@ public class VetsPage extends ClinicPage {
 				item.add(new WebMarkupContainer("none").setVisible(specialties.isEmpty()));
 			}
 		});
-		add(table, new SwPagingNavigator("pages", new Pages(page)) {
-			@Override
-			protected void onConfigure() {
-				super.onConfigure();
-				setVisible(page.getObject().count() > 1);
-			}
-		}.setLabel(new StringResourceModel("pages", this))
-			.setPageUrl(index -> urlFor(VetsPage.class, new PageParameters().set(PAGE, index + 1))));
-	}
-
-	/// The page the address asks for, the first when it names none. Any number will
-	/// do, as the facade answers one without a page; anything else is refused.
-	private static int pageNumber(PageParameters parameters) {
-		var page = parameters.get(PAGE).toString("");
-		if (page.isBlank()) {
-			return 1;
-		}
-		try {
-			return new BigInteger(page.strip()).max(BigInteger.ZERO)
-				.min(BigInteger.valueOf(Integer.MAX_VALUE))
-				.intValue();
-		}
-		catch (NumberFormatException notANumber) {
-			throw new AbortWithHttpErrorCodeException(HttpServletResponse.SC_BAD_REQUEST, "page is not a number");
-		}
-	}
-
-	/// What the page navigation needs to know, which counts pages from 0.
-	private record Pages(IModel<VetPage> page) implements IPageable {
-
-		@Override
-		public long getCurrentPage() {
-			return page.getObject().number() - 1;
-		}
-
-		@Override
-		public void setCurrentPage(long index) {
-			throw new UnsupportedOperationException("the navigation links to the pages by their addresses");
-		}
-
-		@Override
-		public long getPageCount() {
-			return page.getObject().count();
-		}
-
+		add(table,
+				new SwPagingNavigator("pages", new PageNumbers(page.map(VetPage::number), page.map(VetPage::count))) {
+					@Override
+					protected void onConfigure() {
+						super.onConfigure();
+						setVisible(page.getObject().count() > 1);
+					}
+				}.setLabel(new StringResourceModel("pages", this))
+					.setPageUrl(index -> urlFor(VetsPage.class,
+							new PageParameters().set(PageNumbers.PARAMETER, index + 1))));
 	}
 
 }

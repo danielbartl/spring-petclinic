@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.springframework.samples.petclinic.owners.entity.NotFoundException.What;
@@ -72,10 +71,9 @@ public class Owner {
 
 	private String telephone;
 
-	// the pets of many owners in one query, not one query for each
+	// selected, so that the pets of many owners come in one query
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@Fetch(FetchMode.SELECT)
-	@BatchSize(size = 100)
 	@JoinColumn(name = "owner_id")
 	private List<Pet> pets = new ArrayList<>();
 

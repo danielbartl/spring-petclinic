@@ -19,13 +19,14 @@ package org.springframework.samples.petclinic;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.samples.petclinic.vets.boundary.Vets;
 import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.springframework.web.client.RestClient;
@@ -51,40 +52,19 @@ public class PetClinicIntegrationTests {
 			.containsExactly("Carter", "Douglas", "Jenkins", "Leary", "Ortega");
 	}
 
-	@Test
-	void ownerDetails() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get().uri("/owners/1").retrieve().toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-	}
+	@ParameterizedTest
+	@ValueSource(strings = { "/owners/find", "/owners?lastName=", "/owners/1", "/owners/new", "/owners/1/edit",
+			"/owners/1/pets/new", "/owners/1/pets/1/edit", "/owners/1/pets/1/visits/new" })
+	void givenTheAddressesOfTheOldApplication_whenOneOpens_thenItShowsAPage(String address) {
+		// given
+		var client = RestClient.create("http://localhost:" + port);
 
-	@Test
-	void ownerList() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get().uri("/owners?lastName=").retrieve().toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-	}
+		// when
+		var page = client.get().uri(address).retrieve().toEntity(String.class);
 
-	@Test
-	void petFormLocalization() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get()
-			.uri("/owners/1/pets/new?lang=es")
-			.retrieve()
-			.toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(result.getBody()).contains("Nombre", "Fecha de nacimiento", "Tipo", "Agregar nueva mascota");
-	}
-
-	@Test
-	void visitFormLocalization() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get()
-			.uri("/owners/1/pets/1/visits/new?lang=es")
-			.retrieve()
-			.toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(result.getBody()).contains("Fecha", "Descripción");
+		// then
+		assertThat(page.getStatusCode()).isEqualTo(HttpStatus.OK);
+		assertThat(page.getBody()).contains("<main");
 	}
 
 	public static void main(String[] args) {

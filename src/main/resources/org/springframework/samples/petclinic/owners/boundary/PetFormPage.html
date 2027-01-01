@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div>
+    <h1><wicket:message key="title"/></h1>
+    <p class="clinic-note" wicket:id="about"></p>
+  </div>
+  <form wicket:id="form" class="clinic-form">
+    <div wicket:id="name"></div>
+    <div wicket:id="birthDate"></div>
+    <div wicket:id="type"></div>
+    <div class="clinic-actions">
+      <button wicket:id="save"></button>
+      <a wicket:id="back"><wicket:message key="back"/></a>
+    </div>
+  </form>
+</wicket:extend>
+</body>
+</html>

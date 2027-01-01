@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <h1><wicket:message key="title"/></h1>
+  <div wicket:id="searchForm"></div>
+  <wicket:container wicket:id="results">
+    <div class="sw-table-container">
+      <table wicket:id="table">
+        <thead>
+          <tr>
+            <th scope="col"><wicket:message key="name"/></th>
+            <th scope="col"><wicket:message key="address"/></th>
+            <th scope="col"><wicket:message key="city"/></th>
+            <th scope="col"><wicket:message key="telephone"/></th>
+            <th scope="col"><wicket:message key="pets"/></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr wicket:id="owners">
+            <th scope="row"><a wicket:id="open"><span wicket:id="name"></span></a></th>
+            <td wicket:id="address"></td>
+            <td wicket:id="city"></td>
+            <td wicket:id="telephone"></td>
+            <td wicket:id="pets"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div wicket:id="pages"></div>
+  </wicket:container>
+  <div wicket:id="none"></div>
+</wicket:extend>
+</body>
+</html>

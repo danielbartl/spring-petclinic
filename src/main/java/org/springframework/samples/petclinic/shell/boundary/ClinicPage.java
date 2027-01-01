@@ -19,6 +19,7 @@ import java.util.List;
 
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
+import org.apache.wicket.Page;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.html.basic.Label;
@@ -92,11 +93,16 @@ public abstract class ClinicPage extends SwAppLayout {
 		return choices.add(AttributeModifier.append("class", "clinic-choices"));
 	}
 
+	/// The page the user asked for, which is this one unless it stands in for another.
+	protected Class<? extends Page> askedFor() {
+		return getClass();
+	}
+
 	/// Opens this page again, in the language.
 	private Component languageLink(String id, Language language) {
 		var chosen = language.locale().equals(getLocale());
 		var parameters = new PageParameters(getPageParameters()).set(LANGUAGE, language.code());
-		return new BookmarkablePageLink<Void>(id, getClass(), parameters).add(new Label("label", language.label()))
+		return new BookmarkablePageLink<Void>(id, askedFor(), parameters).add(new Label("label", language.label()))
 			.add(AttributeModifier.replace("lang", language.code()),
 					AttributeModifier.replace("aria-current", chosen ? "true" : null),
 					new ButtonBehavior(chosen ? Variant.SECONDARY : Variant.GHOST).setSize(Size.SMALL));

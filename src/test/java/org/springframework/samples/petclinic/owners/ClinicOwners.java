@@ -12,7 +12,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 /// The clinic the tests start with: the types of pets it knows, and nobody yet. What no
 /// operation can record, such as a visit that is past, the tests put in the database.
-@TestConfiguration
+@TestConfiguration(proxyBeanMethods = false)
 class ClinicOwners {
 
 	/// One moment for the whole run, so that no test sees midnight pass.
@@ -49,6 +49,15 @@ class ClinicOwners {
 	/// A visit from before today, or without a date, as the old application recorded.
 	void recordVisit(int petId, LocalDate date, String description) {
 		jdbc.update("insert into visits (pet_id, visit_date, description) values (?, ?, ?)", petId, date, description);
+	}
+
+	/// As if the days since had gone by.
+	void moveVisitsTo(LocalDate date) {
+		jdbc.update("update visits set visit_date = ?", date);
+	}
+
+	void removeVisits() {
+		jdbc.update("delete from visits");
 	}
 
 }
