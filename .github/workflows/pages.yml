@@ -1,13 +1,14 @@
 # Publishes the story of the migration and the system document to GitHub Pages.
-# Needs Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Needs Settings > Pages > Build and deployment > Source: GitHub Actions, and this branch allowed
+# under Settings > Environments > github-pages, unless it is the default branch.
 
 name: Website
 
 on:
   push:
-    branches: [ main ]
+    branches: [ fullstack4j-petclinic ]
   pull_request:
-    branches: [ main ]
+    branches: [ fullstack4j-petclinic ]
   workflow_dispatch:
 
 permissions:
@@ -38,7 +39,7 @@ jobs:
           path: target/site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/fullstack4j-petclinic'
     needs: build
     runs-on: ubuntu-latest
     permissions:

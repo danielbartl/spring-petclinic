@@ -4,7 +4,8 @@
 
 ## From Spring MVC to Fullstack4j
 
-This fork moves the PetClinic to Apache Wicket, Shadwick and Spring Modulith.
+The branch `fullstack4j-petclinic` moves the PetClinic to Apache Wicket, Shadwick and Spring Modulith.
+`main` stays the original, and follows the repository it was forked from.
 [The website](https://danielbartl.github.io/spring-petclinic/) shows what changed, before and now, and the system
 document with every requirement and its proof. Its source is in [`site`](site).
 
@@ -25,7 +26,7 @@ Java 25 or later is required to build and run the application.
 You first need to clone the project locally:
 
 ```bash
-git clone https://github.com/spring-projects/spring-petclinic.git
+git clone -b fullstack4j-petclinic https://github.com/danielbartl/spring-petclinic.git
 cd spring-petclinic
 ```
 If you are using Maven, you can start the application on the command-line as follows:
@@ -131,7 +132,7 @@ The following items should be installed in your system:
 1. On the command line run:
 
     ```bash
-    git clone https://github.com/spring-projects/spring-petclinic.git
+    git clone -b fullstack4j-petclinic https://github.com/danielbartl/spring-petclinic.git
     ```
 
 1. Inside Eclipse or STS:

@@ -11,7 +11,7 @@ written by the build, with fresh screenshots. To see both:
 python3 site/build.py
 ```
 
-Then open `target/site/index.html`. On `main`, `.github/workflows/pages.yml` publishes it.
+Then open `target/site/index.html`. On `fullstack4j-petclinic`, `.github/workflows/pages.yml` publishes it.
 
 The pictures in `before/` show the original application at commit `3be767b`. The numbers on the
 page were counted at the end of the migration; they are not updated by the build.
