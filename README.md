@@ -1,188 +1,102 @@
-# Spring PetClinic Sample Application [![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
+# PetClinic on Fullstack4j
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
+[![Maven](https://github.com/danielbartl/spring-petclinic/actions/workflows/maven-build.yml/badge.svg?branch=fullstack4j-petclinic)](https://github.com/danielbartl/spring-petclinic/actions/workflows/maven-build.yml) [![Gradle](https://github.com/danielbartl/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg?branch=fullstack4j-petclinic)](https://github.com/danielbartl/spring-petclinic/actions/workflows/gradle-build.yml)
 
-## From Spring MVC to Fullstack4j
+The [Spring PetClinic](https://github.com/spring-projects/spring-petclinic), moved from Spring MVC and Thymeleaf to
+[Fullstack4j](https://fullstack4j.dev): pages in Java with [Apache Wicket](https://wicket.apache.org) and
+[Shadwick](https://shadwick.dev), business components with
+[Spring Modulith](https://spring.io/projects/spring-modulith). It is a sample of how an existing application makes
+this move, one capability at a time.
 
-The branch `fullstack4j-petclinic` moves the PetClinic to Apache Wicket, Shadwick and Spring Modulith.
-`main` stays the original, and follows the repository it was forked from.
-[The website](https://danielbartl.github.io/spring-petclinic/) shows what changed, before and now, and the system
-document with every requirement and its proof. Its source is in [`site`](site).
+| Before: Spring MVC and Thymeleaf | Now: Wicket and Shadwick |
+|---|---|
+| ![An owner in the original PetClinic](site/before/owner.png) | ![The same owner in this version](docs/owner.png) |
 
-## Understanding the Spring Petclinic application with a few diagrams
+**[The website](https://danielbartl.github.io/spring-petclinic/)** shows what changed for a user and in the code, how
+the move went step by step, and the system document with every requirement and its proof.
 
-See the presentation here:  
-[Spring Petclinic Sample Application (legacy slides)](https://speakerdeck.com/michaelisvy/spring-petclinic-sample-application?slide=20)
+| Branch | What it holds |
+|---|---|
+| `fullstack4j-petclinic` | this version |
+| `main` | the original, kept in step with the repository it was forked from |
 
-> **Note:** These slides refer to a legacy, pre–Spring Boot version of Petclinic and may not reflect the current Spring Boot–based implementation.  
-> For up-to-date information, please refer to this repository and its documentation.
+## Run it
 
-
-## Run Petclinic locally
-
-Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application built using [Maven](https://spring.io/guides/gs/maven/) or [Gradle](https://spring.io/guides/gs/gradle/).
-Java 25 or later is required to build and run the application.
-
-You first need to clone the project locally:
+You need a JDK 25 or newer.
 
 ```bash
 git clone -b fullstack4j-petclinic https://github.com/danielbartl/spring-petclinic.git
 cd spring-petclinic
+./mvnw spring-boot:run      # or: ./gradlew bootRun
 ```
-If you are using Maven, you can start the application on the command-line as follows:
+
+Then open <http://localhost:8080>. The pages are in English and German, with a switch on every page.
+
+What you enter is gone when the application stops, because it uses an H2 database in memory. To keep it, use MySQL or
+PostgreSQL:
 
 ```bash
-./mvnw spring-boot:run
+docker compose up -d postgres      # or: mysql
+./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres      # or: mysql
 ```
-With Gradle, the command is as follows:
+
+For a database elsewhere, set `POSTGRES_URL`, `POSTGRES_USER` and `POSTGRES_PASS`, or `MYSQL_URL`, `MYSQL_USER` and
+`MYSQL_PASS`.
+
+[Flyway](https://github.com/flyway/flyway) creates the tables and fills them with sample data, from
+`src/main/resources/db/migration`. A MySQL or PostgreSQL database that the original PetClinic created keeps its data
+and only gets what is new.
+
+Besides the pages there are two addresses for programs: `/vets` lists the veterinarians as JSON or XML, and
+`/actuator/health` tells whether the application is up.
+
+## Find your way around
+
+Each business component is a package under
+[`org.springframework.samples.petclinic`](src/main/java/org/springframework/samples/petclinic). Its `package-info.java`
+says what it does, for `owners` and `vets` in numbered requirements. What holds for the whole system is in the
+[`package-info.java`](src/main/java/org/springframework/samples/petclinic/package-info.java) above them.
+
+| Package | What it does |
+|---|---|
+| [`owners`](src/main/java/org/springframework/samples/petclinic/owners/package-info.java) | keeps the records of owners, their pets and the visits |
+| [`vets`](src/main/java/org/springframework/samples/petclinic/vets/package-info.java) | shows the veterinarians and their specialties |
+| [`shell`](src/main/java/org/springframework/samples/petclinic/shell/package-info.java) | the layout every page shares, and the page that says what went wrong |
+
+Inside a component, `boundary` holds its pages and what they call, and `entity` its data and rules. A page's markup and
+texts are in the same package under `src/main/resources`. No styles need compiling.
+
+The [briefs](docs/briefs) say what the system and each component are for. They were recovered from the old code before
+anything was moved.
+
+## Change it
 
 ```bash
-./gradlew bootRun
+./mvnw verify      # or: ./gradlew build
 ```
 
-You can then access the Petclinic at <http://localhost:8080/>.
+This runs all tests, checks the boundaries between the components, and checks that every requirement has a test that
+carries its number. The tests on MySQL and PostgreSQL need Docker and are skipped without it.
 
-<img width="1042" alt="petclinic-screenshot" src="https://cloud.githubusercontent.com/assets/838318/19727082/2aee6d6c-9b8e-11e6-81fe-e889a5ddfded.png">
+- **A new rule** starts in the component's `package-info.java`, then gets its test, then the code.
+- **To see why a page fails,** start the application with
+  `./mvnw spring-boot:run -Dspring-boot.run.arguments=--wicket.configuration=development`. Otherwise it shows no stack
+  trace.
+- **From an IDE,** run `PetClinicApplication`. Three classes among the tests have a `main` method too:
+  `PetClinicIntegrationTests` starts it on H2 with the developer tools, and `MysqlTestApplication` and
+  `PostgresIntegrationTests` start it with the database it needs, in Docker.
 
-You can, of course, run Petclinic in your favorite IDE.
-See below for more details.
+The system document is written by the build. [`site`](site/README.md) says how to create it and the website.
 
-## Building a Container
-
-There is no `Dockerfile` in this project. You can build a container image (if you have a docker daemon) using the Spring Boot build plugin:
+## Build a container image
 
 ```bash
 ./mvnw spring-boot:build-image
+docker run -p 8080:8080 spring-petclinic:4.0.0-SNAPSHOT
 ```
 
-## Running the Container Image
+## Credits and license
 
-```bash
-docker images | grep petclinic
-docker run -p 8080:8080 docker.io/library/spring-petclinic:latest
-```
-
-## In case you find a bug/suggested improvement for Spring Petclinic
-
-Our issue tracker is available [here](https://github.com/spring-projects/spring-petclinic/issues).
-
-## Database configuration
-
-In its default configuration, Petclinic uses an in-memory database (H2) which
-gets populated at startup with data. What you enter is gone when the application stops.
-
-[Flyway](https://docs.spring.io/spring-boot/how-to/data-initialization.html) creates the tables and fills them with sample data, from the migrations in `src/main/resources/db/migration`, one folder for each database. A MySQL or PostgreSQL database that an earlier version of Petclinic created keeps its data and only gets what is new.
-
-A similar setup is provided for MySQL and PostgreSQL if a persistent database configuration is needed. Note that whenever the database type changes, the app needs to run with a different profile: `spring.profiles.active=mysql` for MySQL or `spring.profiles.active=postgres` for PostgreSQL. See the [Spring Boot documentation](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html#howto.properties-and-configuration.set-active-spring-profiles) for more detail on how to set the active profile.
-
-You can start MySQL or PostgreSQL locally with whatever installer works for your OS or use docker:
-
-```bash
-docker run -e MYSQL_USER=petclinic -e MYSQL_PASSWORD=petclinic -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=petclinic -p 3306:3306 mysql:26.10
-```
-
-or
-
-```bash
-docker run -e POSTGRES_USER=petclinic -e POSTGRES_PASSWORD=petclinic -e POSTGRES_DB=petclinic -p 5432:5432 postgres:19.0
-```
-
-Further documentation is provided for [MySQL](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources/db/mysql/petclinic_db_setup_mysql.txt)
-and [PostgreSQL](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources/db/postgres/petclinic_db_setup_postgres.txt).
-
-Instead of vanilla `docker` you can also use the provided `docker-compose.yml` file to start the database containers. Each one has a service named after the Spring profile:
-
-```bash
-docker compose up mysql
-```
-
-or
-
-```bash
-docker compose up postgres
-```
-
-## Test Applications
-
-At development time we recommend you use the test applications set up as `main()` methods in `PetClinicIntegrationTests` (using the default H2 database and also adding Spring Boot Devtools), `MySqlTestApplication` and `PostgresIntegrationTests`. These are set up so that you can run the apps in your IDE to get fast feedback and also run the same classes as integration tests against the respective database. The MySql integration tests use Testcontainers to start the database in a Docker container, and the Postgres tests use Docker Compose to do the same thing.
-
-## The pages
-
-The pages are [Apache Wicket](https://wicket.apache.org) pages made of [Shadwick](https://shadwick.dev) components. Each has its class in `src/main/java` and its markup and its texts, in English and German, in the same package in `src/main/resources`. No styles need compiling.
-
-The application runs in Wicket's deployment mode, so a page that fails shows no stack trace. To see one while you work on a page, start the application with `--wicket.configuration=development`.
-
-## Working with Petclinic in your IDE
-
-### Prerequisites
-
-The following items should be installed in your system:
-
-- Java 25 or newer (full JDK, not a JRE)
-- [Git command line tool](https://help.github.com/articles/set-up-git)
-- Your preferred IDE
-  - Eclipse with the m2e plugin. Note: when m2e is available, there is a m2 icon in `Help -> About` dialog. If m2e is
-  not there, follow the installation process [here](https://www.eclipse.org/m2e/)
-  - [Spring Tools Suite](https://spring.io/tools) (STS)
-  - [IntelliJ IDEA](https://www.jetbrains.com/idea/)
-  - [VS Code](https://code.visualstudio.com)
-
-### Steps
-
-1. On the command line run:
-
-    ```bash
-    git clone -b fullstack4j-petclinic https://github.com/danielbartl/spring-petclinic.git
-    ```
-
-1. Inside Eclipse or STS:
-
-    Open the project via `File -> Import -> Maven -> Existing Maven project`, then select the root directory of the cloned repo.
-
-    Run the application's main method by right-clicking on it and choosing `Run As -> Java Application`.
-
-1. Inside IntelliJ IDEA:
-
-    In the main menu, choose `File -> Open` and select the Petclinic [pom.xml](pom.xml). Click on the `Open` button.
-
-    A run configuration named `PetClinicApplication` should have been created for you if you're using a recent Ultimate version. Otherwise, run the application by right-clicking on the `PetClinicApplication` main class and choosing `Run 'PetClinicApplication'`.
-
-1. Navigate to the Petclinic
-
-    Visit [http://localhost:8080](http://localhost:8080) in your browser.
-
-## Looking for something in particular?
-
-|Spring Boot Configuration | Class or Java property files  |
-|--------------------------|---|
-|The Main Class | [PetClinicApplication](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) |
-|Properties Files | [application.properties](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources) |
-
-## Interesting Spring Petclinic branches and forks
-
-The Spring Petclinic "main" branch in the [spring-projects](https://github.com/spring-projects/spring-petclinic)
-GitHub org is the "canonical" implementation based on Spring Boot and Thymeleaf. There are
-[quite a few forks](https://spring-petclinic.github.io/docs/forks.html) in the GitHub org
-[spring-petclinic](https://github.com/spring-petclinic). If you are interested in using a different technology stack to implement the Pet Clinic, please join the community there.
-
-## Interaction with other open-source projects
-
-One of the best parts about working on the Spring Petclinic application is that we have the opportunity to work in direct contact with many Open Source projects. We found bugs/suggested improvements on various topics such as Spring, Spring Data, Bean Validation and even Eclipse! In many cases, they've been fixed/implemented in just a few days.
-Here is a list of them:
-
-| Name | Issue |
-|------|-------|
-| Spring JDBC: simplify usage of NamedParameterJdbcTemplate | [SPR-10256](https://github.com/spring-projects/spring-framework/issues/14889) and [SPR-10257](https://github.com/spring-projects/spring-framework/issues/14890) |
-| Bean Validation / Hibernate Validator: simplify Maven dependencies and backward compatibility |[HV-790](https://hibernate.atlassian.net/browse/HV-790) and [HV-792](https://hibernate.atlassian.net/browse/HV-792) |
-| Spring Data: provide more flexibility when working with JPQL queries | [DATAJPA-292](https://github.com/spring-projects/spring-data-jpa/issues/704) |
-
-## Contributing
-
-The [issue tracker](https://github.com/spring-projects/spring-petclinic/issues) is the preferred channel for bug reports, feature requests and submitting pull requests.
-
-For pull requests, editor preferences are available in the [editor config](.editorconfig) for easy use in common text editors. Read more and download plugins at <https://editorconfig.org>. All commits must include a __Signed-off-by__ trailer at the end of each commit message to indicate that the contributor agrees to the Developer Certificate of Origin.
-For additional details, please refer to the blog post [Hello DCO, Goodbye CLA: Simplifying Contributions to Spring](https://spring.io/blog/2025/01/06/hello-dco-goodbye-cla-simplifying-contributions-to-spring).
-
-## License
-
-The Spring PetClinic sample application is released under version 2.0 of the [Apache License](https://www.apache.org/licenses/LICENSE-2.0).
+The PetClinic belongs to its [authors](https://github.com/spring-projects/spring-petclinic/graphs/contributors). This
+version is not connected with the Spring team, so please don't report its problems to them. Like the original, it is
+released under version 2.0 of the [Apache License](LICENSE.txt).
