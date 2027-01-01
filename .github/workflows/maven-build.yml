@@ -5,9 +5,9 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ main ]
+    branches: [ fullstack4j-petclinic ]
   pull_request:
-    branches: [ main ]
+    branches: [ fullstack4j-petclinic ]
 
 jobs:
   build:
