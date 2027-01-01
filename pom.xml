@@ -22,6 +22,8 @@
     <!-- Important for reproducible builds. Update using e.g. ./mvnw versions:set -DnewVersion=... -->
     <project.build.outputTimestamp>2026-11-28T00:00:00Z</project.build.outputTimestamp>
 
+    <fullstack4j.version>0.8.1</fullstack4j.version>
+
     <!-- Web dependencies -->
     <webjars-bootstrap.version>5.3.9</webjars-bootstrap.version>
     <webjars-font-awesome.version>4.7.0</webjars-font-awesome.version>
@@ -36,7 +38,35 @@
     <spring-format.version>0.0.48</spring-format.version>
   </properties>
 
+  <!-- Pins the fullstack4j starters, Spring Modulith, Wicket and Shadwick -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>dev.jbaby</groupId>
+        <artifactId>fullstack4j-dependencies</artifactId>
+        <version>${fullstack4j.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
+    <!-- fullstack4j: Wicket, Spring Modulith and Shadwick -->
+    <dependency>
+      <groupId>dev.jbaby</groupId>
+      <artifactId>fullstack4j-spring-boot-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>dev.jbaby</groupId>
+      <artifactId>shadwick</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>dev.jbaby</groupId>
+      <artifactId>fullstack4j-spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+
     <!-- Spring and Spring Boot dependencies -->
     <dependency>
       <groupId>org.springframework.boot</groupId>

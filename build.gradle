@@ -27,12 +27,22 @@ repositories {
 
 // Checkstyle 13+ requires JDK 21; v12 is the newest release that supports Java 17.
 ext.checkstyleVersion = "12.3.1"
+ext.fullstack4jVersion = "0.8.1"
 ext.jacocoVersion = "0.8.16"
 ext.springJavaformatCheckstyleVersion = "0.0.48"
 ext.webjarsFontawesomeVersion = "4.7.0"
 ext.webjarsBootstrapVersion = "5.3.9"
 
+// Pins the fullstack4j starters, Spring Modulith, Wicket and Shadwick
+dependencyManagement {
+  imports {
+    mavenBom "dev.jbaby:fullstack4j-dependencies:${fullstack4jVersion}"
+  }
+}
+
 dependencies {
+  implementation 'dev.jbaby:fullstack4j-spring-boot-starter'
+  implementation 'dev.jbaby:shadwick'
   implementation 'org.springframework.boot:spring-boot-starter-cache'
   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
   implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
@@ -48,6 +58,7 @@ dependencies {
   runtimeOnly 'com.mysql:mysql-connector-j'
   runtimeOnly 'org.postgresql:postgresql'
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
+  testImplementation 'dev.jbaby:fullstack4j-spring-boot-starter-test'
   testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
   testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
   testImplementation 'org.springframework.boot:spring-boot-testcontainers'

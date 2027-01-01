@@ -13,4 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/// # PetClinic
+/// > Keep a veterinary clinic's records of its pet owners, their pets and
+/// > visits, and show who its veterinarians are.
+///
+/// ## Components
+/// - The old application in `model`, `owner`, `system` and `vet` moves into
+///   business components one capability at a time: `vets`, then `owners`.
+///   Until then `ArchitectureTests` leaves it out.
+///
+/// ## Decisions
+/// - D1 — two components, `vets` and `owners`, with visits inside `owners`
+///   (not a component of their own, because a visit has no veterinarian and
+///   no calendar yet)
+/// - D2 — anybody who reaches the system may use it (not signing in, because
+///   this is a sample without real data), but the technical pages that show
+///   how it runs are closed
+/// - D3 — English and German, with a switch on every page (not the ten
+///   languages of the old application, which only its address could switch)
+///
+/// ## Stack
+/// - fullstack4j · JPA · Shadwick · base package
+///   `org.springframework.samples.petclinic`
 package org.springframework.samples.petclinic;

@@ -37,7 +37,7 @@ class WelcomeControllerTests {
 
 	@Test
 	void welcome() throws Exception {
-		mockMvc.perform(get("/")).andExpect(status().isOk()).andExpect(view().name("welcome"));
+		mockMvc.perform(get("/home")).andExpect(status().isOk()).andExpect(view().name("welcome"));
 	}
 
 }
