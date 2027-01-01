@@ -5,9 +5,9 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ main ]
+    branches: [ fullstack4j-petclinic ]
   pull_request:
-    branches: [ main ]
+    branches: [ fullstack4j-petclinic ]
 
 jobs:
   build:
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ '17' ]
+        java: [ '25' ]
 
     steps:
       - uses: actions/checkout@v7.0.1

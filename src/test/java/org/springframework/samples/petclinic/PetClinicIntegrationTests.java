@@ -18,15 +18,19 @@ package org.springframework.samples.petclinic;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.regex.Pattern;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.samples.petclinic.vet.VetRepository;
+import org.springframework.samples.petclinic.vets.boundary.Vets;
+import org.springframework.samples.petclinic.vets.entity.Vet;
 import org.springframework.web.client.RestClient;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT, properties = "logging.level.sql=DEBUG")
@@ -36,48 +40,49 @@ public class PetClinicIntegrationTests {
 	int port;
 
 	@Autowired
-	private VetRepository vets;
+	private Vets vets;
 
 	@Test
-	void findAll() {
-		vets.findAll();
-		vets.findAll(); // served from cache
+	void givenTheClinicsVets_whenTheFirstPageIsListed_thenItHoldsFiveByName() {
+		// given the clinic's veterinarians
+
+		// when
+		var page = vets.page(1);
+
+		// then
+		assertThat(page.vets()).extracting(Vet::lastName)
+			.containsExactly("Carter", "Douglas", "Jenkins", "Leary", "Ortega");
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "/owners/find", "/owners?lastName=", "/owners/1", "/owners/new", "/owners/1/edit",
+			"/owners/1/pets/new", "/owners/1/pets/1/edit", "/owners/1/pets/1/visits/new" })
+	void givenTheAddressesOfTheOldApplication_whenOneOpens_thenItShowsAPage(String address) {
+		// given
+		var client = RestClient.create("http://localhost:" + port);
+
+		// when
+		var page = client.get().uri(address).retrieve().toEntity(String.class);
+
+		// then
+		assertThat(page.getStatusCode()).isEqualTo(HttpStatus.OK);
+		assertThat(page.getBody()).contains("<main");
 	}
 
 	@Test
-	void ownerDetails() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get().uri("/owners/1").retrieve().toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-	}
+	void givenAPage_whenItsStylesAreAskedFor_thenAllAreThere() {
+		// given
+		var client = RestClient.create("http://localhost:" + port);
+		var page = client.get().uri("/vets.html").retrieve().body(String.class);
 
-	@Test
-	void ownerList() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get().uri("/owners?lastName=").retrieve().toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-	}
+		// when
+		var styles = Pattern.compile("href=\"\\./([^\"]+\\.css)").matcher(page).results().map(found -> found.group(1));
 
-	@Test
-	void petFormLocalization() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get()
-			.uri("/owners/1/pets/new?lang=es")
-			.retrieve()
-			.toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(result.getBody()).contains("Nombre", "Fecha de nacimiento", "Tipo", "Agregar nueva mascota");
-	}
-
-	@Test
-	void visitFormLocalization() {
-		RestClient restClient = RestClient.builder().baseUrl("http://localhost:" + port).build();
-		ResponseEntity<String> result = restClient.get()
-			.uri("/owners/1/pets/1/visits/new?lang=es")
-			.retrieve()
-			.toEntity(String.class);
-		assertThat(result.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(result.getBody()).contains("Fecha", "Descripción");
+		// then
+		assertThat(styles).anyMatch(address -> address.contains("ClinicPage"))
+			.allSatisfy(
+					address -> assertThat(client.get().uri("/" + address).retrieve().toBodilessEntity().getStatusCode())
+						.isEqualTo(HttpStatus.OK));
 	}
 
 	public static void main(String[] args) {

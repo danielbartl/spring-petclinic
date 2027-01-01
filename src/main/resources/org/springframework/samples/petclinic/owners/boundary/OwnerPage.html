@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <h1 wicket:id="name"></h1>
+  <dl wicket:id="details" wicket:message="aria-label:title"></dl>
+  <div class="clinic-actions">
+    <a wicket:id="change"><wicket:message key="change"/></a>
+    <a wicket:id="addPet"><wicket:message key="addPet"/></a>
+  </div>
+  <section wicket:id="pets" class="clinic-section">
+    <h2><wicket:message key="pets"/></h2>
+    <wicket:container wicket:id="pet">
+      <article wicket:id="card">
+        <header class="sw-card-header">
+          <h3 class="sw-card-title" wicket:id="petName"></h3>
+          <p class="sw-card-description" wicket:id="about"></p>
+        </header>
+        <div class="sw-card-content" wicket:id="visits"></div>
+        <footer class="sw-card-footer clinic-actions">
+          <a wicket:id="changePet"><wicket:message key="changePet"/></a>
+          <a wicket:id="bookVisit"><wicket:message key="bookVisit"/></a>
+        </footer>
+      </article>
+    </wicket:container>
+    <p wicket:id="noPets" class="clinic-note"><wicket:message key="noPets"/></p>
+  </section>
+  <div wicket:id="confirm"></div>
+</wicket:extend>
+</body>
+</html>

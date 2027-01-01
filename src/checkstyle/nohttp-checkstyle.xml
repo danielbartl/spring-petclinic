@@ -3,7 +3,10 @@
 		"-//Puppy Crawl//DTD Check Configuration 1.2//EN"
 		"https://checkstyle.org/dtds/configuration_1_2.dtd">
 <module name="com.puppycrawl.tools.checkstyle.Checker">
-	<module name="io.spring.nohttp.checkstyle.check.NoHttpCheck"/>
+	<module name="io.spring.nohttp.checkstyle.check.NoHttpCheck">
+		<!-- The XML namespace of Wicket's markup: a name, never requested -->
+		<property name="allowlist" value="^\Qhttp://wicket.apache.org\E$"/>
+	</module>
 	<module name="SuppressionFilter">
 		<property name="file" value="${config_loc}/nohttp-checkstyle-suppressions.xml"/>
 	</module>
