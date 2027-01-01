@@ -12,9 +12,9 @@
 
 ## Main scenario
 1. `list-vets` — the user asks for the veterinarians, optionally for a certain page.
-2. The system returns the veterinarians, each with first name, last name and their specialties in alphabetical order; five to a page, with links to the other pages; no order among the veterinarians is promised.
+2. The system returns the veterinarians, each with first name, last name and their specialties in alphabetical order; five to a page, with links to the other pages; by last name, then first name. A new or changed veterinarian appears at once.
 3. `export-vets` — another program asks for the veterinarians.
-4. The system returns all of them at once, with the same details; when there are none, an empty list.
+4. The system returns all of them at once, with the same details and as up to date as the page; when there are none, an empty list.
 
 ## Inputs
 - page: a number; optional, the first page if absent; invalid when: it is not a number
@@ -30,13 +30,12 @@
 - Veterinarian, Specialty
 
 ## Out of scope
-- none
+- adding and changing veterinarians and their specialties — nobody can today either; they come with the database
 
 ## Decisions
-- none
+- record: a new or changed veterinarian appears at once _(rejected: a list that stays as it was until a restart, as today)_
+- record: by last name, then first name _(rejected: whatever order the database returns, as today)_
+- record: the list for other programs stays as it is until someone knows whether it is read _(rejected: dropping it now)_
 
 ## Open issues
-- How soon must a new or changed veterinarian appear? Today a list that was opened once stays as it was until the application restarts, and the page and the list for other programs can then disagree. Suggested: at once.
-- Who maintains the veterinarians and their specialties? Today nobody can in the application; they come with the database. Suggested: leave it out of scope for now.
-- In which order should they be listed? Today it is whatever the database returns. Suggested: by last name, then first name.
-- Does any program still read the list for other programs? Nothing in the application does. Suggested: keep it unchanged until someone knows.
+- none

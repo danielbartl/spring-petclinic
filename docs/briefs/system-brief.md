@@ -22,20 +22,19 @@
 - Veterinarian — a person who treats pets at the clinic; owned by `vets`
 
 ## Invariants
-- none
+- Every text a user reads, messages after saving included, is available in English and German, and the user can switch between them on every page.
 
 ## Success measures
 - none
 
 ## Out of scope
-- none
+- signing in and roles — this is a sample without real data; decide before real data goes in
+- the menu entry that causes an error on purpose — it demonstrates the framework and does nothing for the clinic
 
 ## Decisions
-- none
+- record: two capabilities, `vets` and `owners`, with visits inside `owners` _(rejected: a `visits` capability of its own, until visits get a veterinarian or a calendar)_
+- record: anybody who reaches the system may use it, but the technical pages that show how it runs are closed _(rejected: leaving them open, as today)_
+- record: English and German, with a visible switch _(rejected: the ten languages of today, which a user can only reach through the address)_
 
 ## Open issues
-- Is the carving right? The alternative is a `visits` capability of its own. Today a visit only exists inside its pet, is shown only on the owner's page, and doesn't say which veterinarian it is with. Suggested: two capabilities, until visits get a veterinarian or a calendar.
-- Who may use the system? Today there is no sign-in: anybody who reaches it can read and change every owner, and can also open the technical pages that show how it runs. Suggested: decide before real data goes in; for a sample, leave it open but close the technical pages.
 - Is the mission above right? No document states one: it is put together from what the pages do, and the application calls itself "a Spring Framework demonstration".
-- Which languages does it need? Today the labels come in ten languages, but a user can only switch by adding to the address, and the messages after saving are always English. Suggested: English and German, with a visible switch.
-- Should the menu entry that causes an error on purpose stay? Suggested: no, it demonstrates the framework and does nothing for the clinic.
