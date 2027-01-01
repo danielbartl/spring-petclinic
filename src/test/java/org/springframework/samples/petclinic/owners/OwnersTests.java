@@ -34,7 +34,7 @@ import org.springframework.samples.petclinic.owners.entity.Visit;
 
 /// Each test starts with the id of the requirement it proves.
 /// The requirements live in this component's `package-info.java`.
-@ApplicationModuleTest(verifyAutomatically = false)
+@ApplicationModuleTest
 @Import(ClinicOwners.class)
 class OwnersTests {
 

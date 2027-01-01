@@ -13,25 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.springframework.samples.petclinic.system;
+package org.springframework.samples.petclinic.shell.boundary;
 
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-/**
- * Controller used to showcase what happens when an exception is thrown
- *
- * @author Michael Isvy
- * <p/>
- * Also see how a view that resolves to "error" has been added ("error.html").
- */
-@Controller
-class CrashController {
+import jakarta.servlet.http.HttpServletResponse;
 
-	@GetMapping("/oups")
-	public String triggerException() {
-		throw new RuntimeException(
-				"Expected: controller used to showcase what " + "happens when an exception is thrown");
+/// For a page that was open for so long that the system has forgotten it.
+public class ExpiredPage extends ErrorPage {
+
+	public ExpiredPage() {
+		super(new PageParameters(), HttpServletResponse.SC_GONE);
 	}
 
 }

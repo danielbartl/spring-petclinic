@@ -22,6 +22,7 @@ import org.apache.wicket.Component;
 import org.apache.wicket.Page;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.head.MetaDataHeaderItem;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 import org.apache.wicket.markup.html.list.ListItem;
@@ -31,8 +32,10 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.model.StringResourceModel;
+import org.apache.wicket.request.http.flow.AbortWithHttpErrorCodeException;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.request.resource.CssResourceReference;
+import org.apache.wicket.request.resource.PackageResourceReference;
 
 import dev.jbaby.shadwick.behaviors.ButtonBehavior;
 import dev.jbaby.shadwick.behaviors.ButtonBehavior.Size;
@@ -40,7 +43,7 @@ import dev.jbaby.shadwick.behaviors.ButtonBehavior.Variant;
 import dev.jbaby.shadwick.components.MenuItem;
 import dev.jbaby.shadwick.components.SwAppLayout;
 import dev.jbaby.shadwick.components.SwModeToggle;
-import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /// The page every other page extends. A page names itself with the text `title` in
 /// its properties.
@@ -51,17 +54,24 @@ public abstract class ClinicPage extends SwAppLayout {
 
 	private static final CssResourceReference STYLES = new CssResourceReference(ClinicPage.class, "ClinicPage.css");
 
+	private static final PackageResourceReference ICON = new PackageResourceReference(ClinicPage.class, "favicon.png");
+
 	protected ClinicPage(PageParameters parameters) {
 		super(parameters);
-		var request = (HttpServletRequest) getRequest().getContainerRequest();
-		Language.of(parameters.get(LANGUAGE).toString("")).ifPresent(language -> language.chooseIn(request));
-		getSession().setLocale(Language.chosenIn(request).locale());
+		if (parameters.getIndexedCount() > 0) {
+			throw new AbortWithHttpErrorCodeException(HttpServletResponse.SC_NOT_FOUND, "the address goes on");
+		}
+		Language.of(parameters.get(LANGUAGE).toString("")).ifPresent(language -> {
+			getSession().bind(); // or the choice is forgotten with the request
+			getSession().setLocale(language.locale());
+		});
 	}
 
 	@Override
 	public void renderHead(IHeaderResponse response) {
 		super.renderHead(response);
 		response.render(CssHeaderItem.forReference(STYLES));
+		response.render(MetaDataHeaderItem.forLinkTag("icon", urlFor(ICON, null).toString()));
 	}
 
 	@Override
@@ -76,7 +86,8 @@ public abstract class ClinicPage extends SwAppLayout {
 
 	@Override
 	protected IModel<List<MenuItem>> sidebarMenuItemsModel() {
-		return Model.ofList(List.of(MenuItem.of(new StringResourceModel("home", this), "/home").withIcon("house"),
+		return Model.ofList(List.of(
+				MenuItem.of(new StringResourceModel("home", this), getApplication().getHomePage()).withIcon("house"),
 				MenuItem.of(new StringResourceModel("findOwners", this), "/owners/find").withIcon("search"),
 				MenuItem.of(new StringResourceModel("vets", this), "/vets.html").withIcon("stethoscope")));
 	}

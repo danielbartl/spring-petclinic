@@ -62,8 +62,7 @@ Our issue tracker is available [here](https://github.com/spring-projects/spring-
 ## Database configuration
 
 In its default configuration, Petclinic uses an in-memory database (H2) which
-gets populated at startup with data. The h2 console is exposed at `http://localhost:8080/h2-console`,
-and it is possible to inspect the content of the database using the `jdbc:h2:mem:<uuid>` URL. The UUID is printed at startup to the console.
+gets populated at startup with data. What you enter is gone when the application stops.
 
 [Flyway](https://docs.spring.io/spring-boot/how-to/data-initialization.html) creates the tables and fills them with sample data, from the migrations in `src/main/resources/db/migration`, one folder for each database. A MySQL or PostgreSQL database that an earlier version of Petclinic created keeps its data and only gets what is new.
 
@@ -100,9 +99,11 @@ docker compose up postgres
 
 At development time we recommend you use the test applications set up as `main()` methods in `PetClinicIntegrationTests` (using the default H2 database and also adding Spring Boot Devtools), `MySqlTestApplication` and `PostgresIntegrationTests`. These are set up so that you can run the apps in your IDE to get fast feedback and also run the same classes as integration tests against the respective database. The MySql integration tests use Testcontainers to start the database in a Docker container, and the Postgres tests use Docker Compose to do the same thing.
 
-## Compiling the CSS
+## The pages
 
-There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources using the Maven profile "css", i.e. `./mvnw package -P css`. There is no build profile for Gradle to compile the CSS.
+The pages are [Apache Wicket](https://wicket.apache.org) pages made of [Shadwick](https://shadwick.dev) components. Each has its class in `src/main/java` and its markup and its texts, in English and German, in the same package in `src/main/resources`. No styles need compiling.
+
+The application runs in Wicket's deployment mode, so a page that fails shows no stack trace. To see one while you work on a page, start the application with `--wicket.configuration=development`.
 
 ## Working with Petclinic in your IDE
 
@@ -131,15 +132,13 @@ The following items should be installed in your system:
 
     Open the project via `File -> Import -> Maven -> Existing Maven project`, then select the root directory of the cloned repo.
 
-    Then either build on the command line `./mvnw generate-resources` or use the Eclipse launcher (right-click on project and `Run As -> Maven install`) to generate the CSS. Run the application's main method by right-clicking on it and choosing `Run As -> Java Application`.
+    Run the application's main method by right-clicking on it and choosing `Run As -> Java Application`.
 
 1. Inside IntelliJ IDEA:
 
     In the main menu, choose `File -> Open` and select the Petclinic [pom.xml](pom.xml). Click on the `Open` button.
 
-    - CSS files are generated from the Maven build. You can build them on the command line `./mvnw generate-resources` or right-click on the `spring-petclinic` project then `Maven -> Generates sources and Update Folders`.
-
-    - A run configuration named `PetClinicApplication` should have been created for you if you're using a recent Ultimate version. Otherwise, run the application by right-clicking on the `PetClinicApplication` main class and choosing `Run 'PetClinicApplication'`.
+    A run configuration named `PetClinicApplication` should have been created for you if you're using a recent Ultimate version. Otherwise, run the application by right-clicking on the `PetClinicApplication` main class and choosing `Run 'PetClinicApplication'`.
 
 1. Navigate to the Petclinic
 

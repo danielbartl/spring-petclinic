@@ -24,7 +24,6 @@ public class PetClinicRuntimeHints implements RuntimeHintsRegistrar {
 	@Override
 	public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
 		hints.resources().registerPattern("db/migration/*/*"); // one folder per database
-		hints.resources().registerPattern("messages/*");
 		hints.resources().registerPattern("mysql-default-conf");
 	}
 

@@ -42,13 +42,6 @@ out/
 ### VS Code ###
 .vscode/
 
-### CSS ###
-_site/
-*.css
-# written by hand, next to the page that uses it
-!src/main/resources/org/**/*.css
-!petclinic.css
-
 ### JMeter ###
 jmeter.log
 *.jtl

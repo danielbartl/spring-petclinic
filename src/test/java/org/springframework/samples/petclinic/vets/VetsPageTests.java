@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import java.util.Locale;
 
+import org.apache.wicket.ThreadContext;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.util.tester.WicketTester;
@@ -137,8 +138,8 @@ class VetsPageTests {
 	void givenAGermanBrowserAndNoChoice_whenThePageOpens_thenItIsInEnglish(WicketTester tester) {
 		// given
 		clinic.add("James", "Carter");
+		ThreadContext.setSession(null); // the browser is new to the clinic
 		tester.getRequest().setLocale(Locale.GERMAN);
-		tester.getSession().setLocale(Locale.GERMAN);
 
 		// when
 		tester.executeUrl("vets.html");

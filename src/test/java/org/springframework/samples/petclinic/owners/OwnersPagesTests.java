@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 
+import org.apache.wicket.ThreadContext;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.feedback.FeedbackMessage;
@@ -584,8 +585,8 @@ class OwnersPagesTests {
 	@DisplayName("R10.1 the pages are in English while no language is chosen")
 	void givenAGermanBrowserAndNoChoice_whenTheSearchOpens_thenItIsInEnglish(WicketTester tester) {
 		// given
+		ThreadContext.setSession(null); // the browser is new to the clinic
 		tester.getRequest().setLocale(Locale.GERMAN);
-		tester.getSession().setLocale(Locale.GERMAN);
 
 		// when
 		tester.executeUrl("owners/find");

@@ -77,3 +77,13 @@
 .clinic-content > .sw-feedback:not(:has(.sw-feedback-list)) {
   display: none;
 }
+
+.clinic-ways {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.clinic-picture {
+  border-radius: var(--radius);
+}
