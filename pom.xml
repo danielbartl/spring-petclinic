@@ -150,6 +150,12 @@
       <artifactId>testcontainers-mysql</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- Takes the screenshots of the system document, with -Dfullstack4j.docs -->
+    <dependency>
+      <groupId>com.microsoft.playwright</groupId>
+      <artifactId>playwright</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
