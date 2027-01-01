@@ -40,6 +40,7 @@ import org.apache.wicket.request.resource.PackageResourceReference;
 import dev.jbaby.shadwick.behaviors.ButtonBehavior;
 import dev.jbaby.shadwick.behaviors.ButtonBehavior.Size;
 import dev.jbaby.shadwick.behaviors.ButtonBehavior.Variant;
+import dev.jbaby.shadwick.behaviors.SidebarBehavior;
 import dev.jbaby.shadwick.components.MenuItem;
 import dev.jbaby.shadwick.components.SwAppLayout;
 import dev.jbaby.shadwick.components.SwFeedbackPanel;
@@ -102,6 +103,24 @@ public abstract class ClinicPage extends SwAppLayout {
 				MenuItem.of(new StringResourceModel("home", this), getApplication().getHomePage()).withIcon("house"),
 				MenuItem.of(new StringResourceModel("findOwners", this), "/owners/find").withIcon("search"),
 				MenuItem.of(new StringResourceModel("vets", this), "/vets.html").withIcon("stethoscope")));
+	}
+
+	/// The pages stand in the header, as they did in the old application.
+	@Override
+	protected SidebarBehavior.Placement sidebarPlacement() {
+		return SidebarBehavior.Placement.HEADER;
+	}
+
+	@Override
+	protected SidebarBehavior.Variant sidebarVariant() {
+		return SidebarBehavior.Variant.SIDEBAR;
+	}
+
+	/// The logo, which leads to the start page.
+	@Override
+	protected Component newTopNavStart(String id) {
+		var brand = new Fragment(id, "brand", this);
+		return brand.add(new BookmarkablePageLink<Void>("start", getApplication().getHomePage()));
 	}
 
 	@Override

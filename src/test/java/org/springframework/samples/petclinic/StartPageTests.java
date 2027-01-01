@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Locale;
 
 import org.apache.wicket.ThreadContext;
+import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -65,6 +66,20 @@ class StartPageTests {
 
 		// then
 		assertThat(tester.getLastResponseAsString()).containsOnlyOnce("aria-current=\"page\"");
+	}
+
+	@Test
+	void givenAnyPage_whenItOpens_thenTheLogoLeadsToTheStartPage(WicketTester tester) {
+		// given the address of the owner search
+
+		// when
+		tester.executeUrl("owners/find");
+
+		// then
+		var logo = TagTester.createTagByAttribute(tester.getLastResponseAsString(), "class", "clinic-logo");
+		assertThat(logo.getAttribute("aria-label")).isEqualTo("PetClinic");
+		tester.executeUrl(logo.getAttribute("href"));
+		tester.assertRenderedPage(StartPage.class);
 	}
 
 	@Test
