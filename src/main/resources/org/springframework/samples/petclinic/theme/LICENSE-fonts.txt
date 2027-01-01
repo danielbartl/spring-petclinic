@@ -1,0 +1,9 @@
+montserrat-webfont.woff
+  Copyright (c) 2011-2012, Julieta Ulanovsky (julieta.ulanovsky@gmail.com),
+  with Reserved Font Names 'Montserrat'
+varela_round-webfont.woff
+  Copyright (c) 2011, Joe Prince, Admix Designs
+  with Reserved Font Name Varela Round.
+
+Both fonts come from the original PetClinic and are licensed under the SIL Open
+Font License, Version 1.1: https://openfontlicense.org

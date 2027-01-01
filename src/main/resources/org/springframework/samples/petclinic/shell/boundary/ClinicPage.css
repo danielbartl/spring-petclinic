@@ -1,13 +1,81 @@
 .clinic-content {
+  box-sizing: border-box;
   display: grid;
   gap: 1.5rem;
-  padding: 1rem 1.5rem 2rem;
+  margin-inline: auto;
+  max-width: 73.625rem;
+  padding: 2.5rem 1.5rem;
+  width: 100%;
+}
+
+/* The header of the original PetClinic: brown in light and dark, below a green line. */
+.sw-site-header {
+  --accent: #6db33f;
+  --accent-foreground: #34302d;
+  --background: #34302d;
+  --foreground: #f1f1f1;
+  --secondary: #4d4844;
+  --secondary-foreground: #ffffff;
+  --sidebar: #34302d;
+  --sidebar-accent: #6db33f;
+  --sidebar-accent-foreground: #34302d;
+  --sidebar-border: #4d4844;
+  --sidebar-foreground: #c9c5c2;
+  --sidebar-ring: #6db33f;
+  --ring: #6db33f;
+  --sw-site-header-height: 5.8125rem;
+  background: var(--background);
+  border-block: 4px solid #6db33f;
+  border-block-end: 0;
+  color: var(--foreground);
+}
+
+.clinic-logo {
+  background: url("spring-logo-dataflow.png") -1px -1px no-repeat;
+  display: block;
+  height: 46px;
+  position: relative;
+  width: 229px;
+}
+
+/* The leaf turns green. */
+.clinic-logo:hover::before {
+  background: url("spring-logo-dataflow.png") -1px -48px no-repeat;
+  content: "";
+  height: 46px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  position: absolute;
+  width: 48px;
+}
+
+.sw-site-header .sw-sidebar-menu-button {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+.sw-site-header .sw-sidebar-menu-button[aria-current]:not(:hover) {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Only the leaf, where the pages need the room. */
+@media (width < 64rem) {
+  .clinic-logo {
+    width: 48px;
+  }
+}
+
+@media (width >= 64rem) {
+  .sw-site-header .sw-sidebar[data-placement="header"] .sw-sidebar-menu-button > svg {
+    display: block;
+  }
 }
 
 .clinic-content h1 {
+  font-family: var(--font-heading);
   font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
   margin: 0;
 }
 
@@ -29,6 +97,7 @@
 }
 
 .clinic-content h2 {
+  font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 600;
   margin: 0;
