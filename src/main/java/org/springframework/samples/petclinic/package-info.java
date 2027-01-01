@@ -31,6 +31,9 @@
 ///   as the user chooses: `vets` R3, `owners` R10
 /// - I2 — If an address leads nowhere or something fails, then the system shall
 ///   say so on a page like every other, without showing how it runs
+/// - I3 — If a user goes on with a page that was open for so long that the
+///   system has forgotten it, then the system shall open the page again and say
+///   that it didn't record what the user did last
 ///
 /// ## Decisions
 /// - D1 — two components, `vets` and `owners`, with visits inside `owners`
