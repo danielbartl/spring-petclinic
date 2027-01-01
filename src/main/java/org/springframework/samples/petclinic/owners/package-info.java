@@ -142,6 +142,8 @@
 ///   component shall refuse the visit.
 /// - R7.7 — When the pet already has the same visit on that day, the component
 ///   shall record the visit again.
+/// - R7.8 — When a user books a visit for today, the component shall record the
+///   visit.
 ///
 /// ### R8: Cancel a visit
 /// - R8.1 — When a user cancels a visit before or on its day, the component
