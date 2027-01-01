@@ -17,7 +17,7 @@ version = '4.0.0-SNAPSHOT'
 
 java {
   toolchain {
-    languageVersion = JavaLanguageVersion.of(17)
+    languageVersion = JavaLanguageVersion.of(25)
   }
 }
 
@@ -69,7 +69,7 @@ tasks.named('test') {
 
 tasks.named('bootJar') {
   // AOT processing is enabled by the native plugin, but ordinary container images
-  // should stay on the Java 17 JVM rather than triggering a Paketo native build.
+  // should stay on the JVM rather than triggering a Paketo native build.
   manifest.attributes['Spring-Boot-Native-Processed'] = 'false'
 }
 
