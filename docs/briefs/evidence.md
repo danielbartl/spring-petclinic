@@ -99,9 +99,9 @@ the old code. All others have to be green.
 | R3.8, R3.9 (warning) | recorded without one |
 | R5.3 (no type beforehand) | "bird" is chosen |
 | R6.3 (no type when changing) | error page; the rest of R6.3 is green |
-| R7.6 (today, no date) | today is refused, no date is recorded; the rest of R7.6 is green |
+| R7.6 (no date), R7.8 (today) | no date is recorded, today is refused; the rest of R7.6 is green |
 | R9.1 to R9.3 (not found) | error page; nothing is recorded |
-| R9.4, R9.6 (both are kept) | R9.4: one is sometimes lost; R9.6: only read in the code, not tried |
+| R9.4, R9.6 (both are kept) | tried 10 times each: one of two visits is lost every time, one of two pets sometimes, a pet or visit added during a change of the details nearly every time |
 | R9.5 (same name at once) | both are sometimes confirmed, or the error page on MySQL |
 | R10.2, R10.3 (language) | only through the address, and messages after saving always in English |
 

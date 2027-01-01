@@ -32,7 +32,7 @@ import jakarta.validation.constraints.Size;
  * @author Ken Krebs
  * @author Dave Syer
  */
-@Entity
+@Entity(name = "OldVisit")
 @Table(name = "visits")
 public class Visit extends BaseEntity {
 

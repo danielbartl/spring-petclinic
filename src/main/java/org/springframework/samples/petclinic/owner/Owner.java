@@ -45,7 +45,7 @@ import jakarta.validation.constraints.Size;
  * @author Oliver Drotbohm
  * @author Wick Dynex
  */
-@Entity
+@Entity(name = "OldOwner")
 @Table(name = "owners")
 public class Owner extends Person {
 

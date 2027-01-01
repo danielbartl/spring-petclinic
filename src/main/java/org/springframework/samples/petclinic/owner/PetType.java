@@ -23,7 +23,7 @@ import jakarta.persistence.Table;
 /**
  * @author Juergen Hoeller Can be Cat, Dog, Hamster...
  */
-@Entity
+@Entity(name = "OldPetType")
 @Table(name = "types")
 public class PetType extends NamedEntity {
 

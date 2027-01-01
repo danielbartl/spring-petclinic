@@ -41,7 +41,7 @@ import jakarta.persistence.Table;
  * @author Sam Brannen
  * @author Wick Dynex
  */
-@Entity
+@Entity(name = "OldPet")
 @Table(name = "pets")
 public class Pet extends NamedEntity {
 

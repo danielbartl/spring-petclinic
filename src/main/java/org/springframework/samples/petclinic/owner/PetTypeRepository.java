@@ -16,6 +16,7 @@
 
 package org.springframework.samples.petclinic.owner;
 
+import org.springframework.stereotype.Repository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,13 +28,14 @@ import org.springframework.data.jpa.repository.Query;
  * @author Patrick Baumgartner
  */
 
+@Repository("oldPetType")
 public interface PetTypeRepository extends JpaRepository<PetType, Integer> {
 
 	/**
 	 * Retrieve all {@link PetType}s from the data store.
 	 * @return a Collection of {@link PetType}s.
 	 */
-	@Query("SELECT ptype FROM PetType ptype ORDER BY ptype.name")
+	@Query("SELECT ptype FROM OldPetType ptype ORDER BY ptype.name")
 	List<PetType> findPetTypes();
 
 }
