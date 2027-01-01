@@ -2,6 +2,12 @@
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
 
+## From Spring MVC to Fullstack4j
+
+This fork moves the PetClinic to Apache Wicket, Shadwick and Spring Modulith.
+[The website](https://danielbartl.github.io/spring-petclinic/) shows what changed, before and now, and the system
+document with every requirement and its proof. Its source is in [`site`](site).
+
 ## Understanding the Spring Petclinic application with a few diagrams
 
 See the presentation here:  
