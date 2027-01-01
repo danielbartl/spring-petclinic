@@ -18,6 +18,8 @@ package org.springframework.samples.petclinic;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.regex.Pattern;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -65,6 +67,22 @@ public class PetClinicIntegrationTests {
 		// then
 		assertThat(page.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(page.getBody()).contains("<main");
+	}
+
+	@Test
+	void givenAPage_whenItsStylesAreAskedFor_thenAllAreThere() {
+		// given
+		var client = RestClient.create("http://localhost:" + port);
+		var page = client.get().uri("/vets.html").retrieve().body(String.class);
+
+		// when
+		var styles = Pattern.compile("href=\"\\./([^\"]+\\.css)").matcher(page).results().map(found -> found.group(1));
+
+		// then
+		assertThat(styles).anyMatch(address -> address.contains("ClinicPage"))
+			.allSatisfy(
+					address -> assertThat(client.get().uri("/" + address).retrieve().toBodilessEntity().getStatusCode())
+						.isEqualTo(HttpStatus.OK));
 	}
 
 	public static void main(String[] args) {

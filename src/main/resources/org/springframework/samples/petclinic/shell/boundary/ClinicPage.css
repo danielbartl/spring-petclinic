@@ -1,0 +1,79 @@
+.clinic-content {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.clinic-content h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.clinic-choices,
+.clinic-languages {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.clinic-choices {
+  gap: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+  .clinic-content {
+    padding-inline: 1rem;
+  }
+}
+
+.clinic-content h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.clinic-content table a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.clinic-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.clinic-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.clinic-search {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.clinic-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.clinic-note {
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.clinic-end {
+  text-align: end;
+}
+
+.clinic-content > .sw-feedback:not(:has(.sw-feedback-list)) {
+  display: none;
+}
