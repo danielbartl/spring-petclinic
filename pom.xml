@@ -23,6 +23,8 @@
     <project.build.outputTimestamp>2026-11-28T00:00:00Z</project.build.outputTimestamp>
 
     <fullstack4j.version>0.8.1</fullstack4j.version>
+    <!-- Ahead of the 0.4.0 that fullstack4j 0.8.1 pins -->
+    <shadwick.version>0.4.1</shadwick.version>
 
     <!-- Checkstyle needs to stay on v12 since v13 sets minimal jdk to 21 - https://checkstyle.org/releasenotes.html#Release_13.0.0 -->
     <checkstyle.version>12.3.1</checkstyle.version>
@@ -36,6 +38,11 @@
   <!-- Pins the fullstack4j starters, Spring Modulith, Wicket and Shadwick -->
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>dev.jbaby</groupId>
+        <artifactId>shadwick</artifactId>
+        <version>${shadwick.version}</version>
+      </dependency>
       <dependency>
         <groupId>dev.jbaby</groupId>
         <artifactId>fullstack4j-dependencies</artifactId>

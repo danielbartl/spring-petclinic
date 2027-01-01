@@ -29,12 +29,17 @@ repositories {
 ext.checkstyleVersion = "12.3.1"
 ext.fullstack4jVersion = "0.8.1"
 ext.jacocoVersion = "0.8.16"
+// Ahead of the 0.4.0 that fullstack4j 0.8.1 pins
+ext.shadwickVersion = "0.4.1"
 ext.springJavaformatCheckstyleVersion = "0.0.48"
 
 // Pins the fullstack4j starters, Spring Modulith, Wicket and Shadwick
 dependencyManagement {
   imports {
     mavenBom "dev.jbaby:fullstack4j-dependencies:${fullstack4jVersion}"
+  }
+  dependencies {
+    dependency "dev.jbaby:shadwick:${shadwickVersion}"
   }
 }
 

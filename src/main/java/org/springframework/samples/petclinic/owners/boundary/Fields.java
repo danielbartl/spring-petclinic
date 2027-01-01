@@ -18,9 +18,7 @@ package org.springframework.samples.petclinic.owners.boundary;
 import java.time.LocalDate;
 
 import org.apache.wicket.Component;
-import org.apache.wicket.ajax.AjaxChannel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
-import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.validation.IValidator;
@@ -59,21 +57,10 @@ final class Fields {
 		return new SwDateField(id, new StringResourceModel(id, page), model).setRequired(true);
 	}
 
-	/// The button that records what was entered, once: a second click while the first is
-	/// on its way doesn't count.
+	/// The button that records what was entered, once: Shadwick ignores a second click
+	/// while the first is on its way.
 	static SwSubmitButton save(Component page, SerializableConsumer<AjaxRequestTarget> save) {
-		return new SwSubmitButton("save", new StringResourceModel("save", page)) {
-			@Override
-			protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
-				super.updateAjaxAttributes(attributes);
-				attributes.setChannel(new AjaxChannel("save", AjaxChannel.Type.ACTIVE));
-			}
-
-			@Override
-			protected void onSubmit(AjaxRequestTarget target) {
-				save.accept(target);
-			}
-		};
+		return SwSubmitButton.onSubmit("save", new StringResourceModel("save", page), save::accept);
 	}
 
 	/// Refuses what is not allowed, and says so with a text of the page.
